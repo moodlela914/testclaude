@@ -65,6 +65,19 @@ a:hover{background:var(--yellow)}
 .pill{display:inline-block;background:#fff;border:3px solid var(--ink);border-radius:999px;padding:4px 18px;
   font-size:20px;font-weight:800;margin-right:10px;box-shadow:3px 3px 0 var(--ink)}
 
+/* ---------- illustrations ---------- */
+.ic{width:62px;height:62px;flex:none;margin-right:14px;overflow:visible}
+.ic.blk{display:block;margin:0 0 8px}
+.card h3.f{display:flex;align-items:center}
+.hero{position:absolute!important;right:56px;top:112px;width:290px;height:290px;z-index:1}
+.hero.s{width:230px;height:230px;top:100px}
+.hero text{font-family:inherit;font-weight:900}
+.qhero{position:absolute!important;right:56px;top:96px;width:140px;height:140px;z-index:1}
+.deco{position:absolute!important;right:56px;bottom:46px;width:340px;height:190px;z-index:1}
+.hw ul,.hw>.grid:not(.g3){max-width:760px}
+.quiz .qtext,.quiz .opts{max-width:930px}
+.slide.pop .hero,.slide.pop .qhero,.slide.pop .deco{animation:pop .55s .1s cubic-bezier(.2,1.4,.4,1) both}
+
 /* ---------- cover ---------- */
 .cover{justify-content:center}
 .cover h1 span{color:var(--red);-webkit-text-stroke:0}
@@ -115,7 +128,7 @@ body.show-notes #notes{display:block}
 
 @media (prefers-reduced-motion:reduce){
   .slide.flip-out,.slide.flip-in{animation:none}
-  .slide.pop .card,.slide.pop .opt,.slide.pop .row,.slide.pop li{animation:none}
+  .slide.pop .card,.slide.pop .opt,.slide.pop .row,.slide.pop li,.slide.pop .hero,.slide.pop .qhero,.slide.pop .deco{animation:none}
 }
 @media print{
   @page{size:1280px 720px;margin:0}
@@ -127,11 +140,35 @@ body.show-notes #notes{display:block}
   #brand{position:fixed}
   .slide a[href]::after{content:" ‹" attr(href) "›";font-size:12px;font-weight:700;color:#111;word-break:break-all}
   #bar,#notes,#help,#pg{display:none!important}
-  .slide .card,.slide .opt,.slide .row,.slide li{animation:none!important}
+  .slide .card,.slide .opt,.slide .row,.slide li,.slide .hero,.slide .qhero,.slide .deco{animation:none!important}
 }
 </style>
 </head>
 <body>
+<!-- 自製向量插圖（內嵌 SVG，無外部圖片、可離線） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="burst" viewBox="0 0 200 200"><polygon fill="currentColor" stroke="#111" stroke-width="4" stroke-linejoin="round" points="100,4 119,36 154,18 156,56 194,56 172,88 200,112 164,128 178,164 140,162 128,198 100,176 72,198 60,162 22,164 36,128 0,112 28,88 6,56 44,56 46,18 81,36"/></symbol>
+<symbol id="i-phone" viewBox="0 0 64 64"><g stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="17" y="5" width="30" height="54" rx="6" fill="#fff"/><rect x="21" y="13" width="22" height="36" fill="#8ED1FC"/><rect x="24" y="17" width="16" height="6" fill="#FFD60A"/><rect x="24" y="27" width="16" height="6" fill="#FF5FA2"/><rect x="24" y="37" width="16" height="6" fill="#fff"/><circle cx="46" cy="12" r="8" fill="#E63946"/><path d="M46 8v5M46 16v.5" stroke="#fff"/></g></symbol>
+<symbol id="i-magnifier" viewBox="0 0 64 64"><g stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><line x1="38" y1="38" x2="57" y2="57" stroke-width="11"/><line x1="38" y1="38" x2="57" y2="57" stroke="#E63946" stroke-width="5"/><circle cx="26" cy="26" r="18" fill="#CFF3FF"/><path d="M15 24a11 11 0 0 1 8-9" stroke="#fff"/></g></symbol>
+<symbol id="i-megaphone" viewBox="0 0 64 64"><g stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M8 26h14l28-15v42L22 38H8z" fill="#FFD60A"/><rect x="13" y="38" width="10" height="16" rx="2" fill="#E63946"/><path d="M55 20l6-4M57 32h6M55 44l6 4" fill="none"/></g></symbol>
+<symbol id="i-bubble" viewBox="0 0 64 64"><g stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M10 8h44a6 6 0 0 1 6 6v24a6 6 0 0 1-6 6H32L20 56V44H10a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z" fill="#fff"/></g><text x="32" y="38" text-anchor="middle" font-size="32" font-weight="900" fill="#E63946" font-family="Arial,sans-serif">?</text></symbol>
+<symbol id="i-mask" viewBox="0 0 64 64"><g stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M10 10h44v22c0 14-10 24-22 24S10 46 10 32z" fill="#FFD60A"/><path d="M16 26q7-6 14 0q-7 6-14 0zM34 26q7-6 14 0q-7 6-14 0z" fill="#111"/><path d="M22 42q10 8 20 0" fill="none"/><circle cx="17" cy="38" r="3" fill="#E63946" stroke="none"/><circle cx="47" cy="38" r="3" fill="#E63946" stroke="none"/></g></symbol>
+<symbol id="i-lock" viewBox="0 0 64 64"><g stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="12" y="28" width="40" height="28" rx="5" fill="#FFD60A"/><path d="M20 28V18a12 12 0 0 1 23-4" fill="none" stroke-width="5"/><circle cx="32" cy="41" r="4" fill="#111"/><path d="M32 44v6"/></g></symbol>
+<symbol id="i-hand" viewBox="0 0 64 64"><g stroke="#111" stroke-width="3" stroke-linejoin="round"><polygon points="22,5 42,5 59,22 59,42 42,59 22,59 5,42 5,22" fill="#E63946"/></g><text x="32" y="37" text-anchor="middle" font-size="15" font-weight="900" fill="#fff" font-family="Arial Black,Arial,sans-serif">STOP</text></symbol>
+<symbol id="i-news" viewBox="0 0 64 64"><g stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="10" width="54" height="44" rx="3" fill="#fff"/><rect x="10" y="15" width="44" height="9" fill="#111"/><rect x="10" y="28" width="18" height="16" fill="#00B4D8"/><path d="M33 31h21M33 38h21M10 49h44"/></g></symbol>
+<symbol id="i-chain" viewBox="0 0 64 64"><g stroke="#111" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="5" y="22" width="32" height="20" rx="10" stroke-width="9"/><rect x="27" y="22" width="32" height="20" rx="10" stroke-width="9"/><rect x="5" y="22" width="32" height="20" rx="10" stroke="#FFD60A" stroke-width="3"/><rect x="27" y="22" width="32" height="20" rx="10" stroke="#00B4D8" stroke-width="3"/></g></symbol>
+<symbol id="i-eye" viewBox="0 0 64 64"><g stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M3 32Q32 4 61 32Q32 60 3 32z" fill="#fff"/><circle cx="32" cy="32" r="11" fill="#2563EB"/><circle cx="32" cy="32" r="4.5" fill="#111"/><circle cx="28" cy="28" r="2.5" fill="#fff" stroke="none"/></g></symbol>
+<symbol id="i-people" viewBox="0 0 64 64"><g stroke="#111" stroke-width="3" stroke-linejoin="round"><path d="M3 56q0-17 12-17t12 17z" fill="#FF5FA2"/><circle cx="15" cy="27" r="8" fill="#FFE0B2"/><path d="M37 56q0-17 12-17t12 17z" fill="#00B4D8"/><circle cx="49" cy="27" r="8" fill="#FFE0B2"/><path d="M20 58q0-19 12-19t12 19z" fill="#FFD60A"/><circle cx="32" cy="23" r="9" fill="#FFE0B2"/></g></symbol>
+<symbol id="i-clipboard" viewBox="0 0 64 64"><g stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="10" y="9" width="44" height="50" rx="4" fill="#fff"/><rect x="21" y="4" width="22" height="11" rx="3" fill="#FFD60A"/><path d="M16 26l4 4 7-8M16 39l4 4 7-8M16 52l4 4 7-8" stroke="#22A06B" stroke-width="4" fill="none"/><path d="M33 27h15M33 40h15M33 53h15"/></g></symbol>
+<symbol id="i-robot" viewBox="0 0 64 64"><g stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 18V9"/><circle cx="32" cy="7" r="4" fill="#E63946"/><rect x="12" y="18" width="40" height="34" rx="8" fill="#CFD8FF"/><rect x="5" y="28" width="7" height="14" rx="2" fill="#FFD60A"/><rect x="52" y="28" width="7" height="14" rx="2" fill="#FFD60A"/><rect x="19" y="27" width="10" height="9" rx="2" fill="#00B4D8"/><rect x="35" y="27" width="10" height="9" rx="2" fill="#00B4D8"/><rect x="21" y="42" width="22" height="5" fill="#fff"/></g></symbol>
+<symbol id="i-photo" viewBox="0 0 64 64"><g stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="10" width="54" height="42" rx="3" fill="#fff"/><rect x="10" y="15" width="44" height="32" fill="#8ED1FC"/><circle cx="23" cy="26" r="5" fill="#FFD60A"/><path d="M10 47l15-17 10 10 8-8 11 15z" fill="#22A06B"/></g></symbol>
+<symbol id="i-tabs" viewBox="0 0 64 64"><g stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="12" width="56" height="42" rx="4" fill="#fff"/><rect x="4" y="12" width="56" height="10" rx="4" fill="#2563EB"/><path d="M16 40h26M34 31l9 9-9 9" stroke="#E63946" stroke-width="5" fill="none"/></g></symbol>
+<symbol id="i-loop" viewBox="0 0 64 64"><g stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M46 14A20 20 0 1 0 52 34" fill="none" stroke-width="9"/><path d="M46 14A20 20 0 1 0 52 34" fill="none" stroke="#E63946" stroke-width="4"/><path d="M36 5l14 9-12 10z" fill="#E63946"/><circle cx="32" cy="32" r="8" fill="#FFD60A"/></g></symbol>
+<symbol id="i-warning" viewBox="0 0 64 64"><g stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 5L60 54H4z" fill="#FFD60A"/><path d="M32 22v16" stroke-width="5"/><circle cx="32" cy="46" r="2.5" fill="#111"/></g></symbol>
+<symbol id="i-shield" viewBox="0 0 64 64"><g stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 4l22 8v18c0 14-10 24-22 30-12-6-22-16-22-30V12z" fill="#2563EB"/><path d="M21 32l8 8 15-17" stroke="#fff" stroke-width="5" fill="none"/></g></symbol>
+<symbol id="i-scissors" viewBox="0 0 64 64"><g stroke="#111" stroke-linejoin="round" stroke-linecap="round"><path d="M18 6l28 36M46 6L18 42" stroke-width="8"/><path d="M18 6l28 36M46 6L18 42" stroke="#FFD60A" stroke-width="3"/><circle cx="16" cy="52" r="7" fill="#E63946" stroke-width="3"/><circle cx="48" cy="52" r="7" fill="#E63946" stroke-width="3"/></g></symbol>
+<symbol id="i-fork" viewBox="0 0 64 64"><g stroke="#111" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 58V34M32 34L12 14M32 34l20-20" stroke-width="7" fill="none"/><circle cx="12" cy="12" r="7" fill="#E63946"/><circle cx="52" cy="12" r="7" fill="#2563EB"/><circle cx="32" cy="58" r="4" fill="#FFD60A"/></g></symbol>
+</defs></svg>
 <div id="viewport"><div id="stage">
 <div id="bar"></div>
 <div id="brand">
@@ -148,6 +185,7 @@ body.show-notes #notes{display:block}
     <p class="sub" style="margin-top:34px">不是教你懷疑一切，而是教你有方法地判斷</p>
     <div style="margin-top:26px"><span class="pill">約 90～120 分鐘</span><span class="pill">適用：教師／一般成人</span></div>
   </div>
+  <svg class="deco" viewBox="0 0 340 190" aria-hidden="true"><use href="#i-phone" x="20" y="10" width="150" height="150"/><use href="#i-magnifier" x="150" y="30" width="170" height="170"/></svg>
   <aside class="notes">開場：先問「上週你有沒有轉傳過一則訊息，事後才發現不太對？」讓大家舉手。強調今天不是要大家變得多疑，而是學會一套可以重複使用的查證流程。操作提示：方向鍵翻頁，N 顯示講者備註，F 全螢幕；小考頁可按 1–4 或 A–D 作答。</aside>
 </section>
 
@@ -155,16 +193,17 @@ body.show-notes #notes{display:block}
 <section class="slide" data-title="今天的目標">
   <h2><small>OVERVIEW</small><br>今天的目標</h2>
   <div class="grid g3">
-    <div class="card"><h3>認得</h3><p>分辨錯誤資訊、假訊息與惡意揭露的差別，並說得出各自的動機。</p></div>
-    <div class="card g"><h3>會查</h3><p>用 SIFT 與橫向閱讀，在 5 分鐘內完成一次基本查證。</p></div>
-    <div class="card w"><h3>能教</h3><p>帶走課堂活動與行動清單，回去就能教學生或同事。</p></div>
+    <div class="card"><h3 class="f"><svg class="ic"><use href="#i-eye"/></svg>認得</h3><p>分辨錯誤資訊、假訊息與惡意揭露的差別，並說得出各自的動機。</p></div>
+    <div class="card g"><h3 class="f"><svg class="ic"><use href="#i-magnifier"/></svg>會查</h3><p>用 SIFT 與橫向閱讀，在 5 分鐘內完成一次基本查證。</p></div>
+    <div class="card w"><h3 class="f"><svg class="ic"><use href="#i-megaphone"/></svg>能教</h3><p>帶走課堂活動與行動清單，回去就能教學生或同事。</p></div>
   </div>
   <div class="callout">流程：觀念 → 方法 → 小考 → 實作演練 → 工具 → 行動</div>
   <aside class="notes">預告今天的節奏：前半是觀念與方法，中間有 6 題隨堂小考，後半以分組演練為主。提醒學員準備手機，演練時會用到。</aside>
 </section>
 
 <!-- 3 為什麼 -->
-<section class="slide" data-title="為什麼要學">
+<section class="slide hw" data-title="為什麼要學">
+  <svg class="hero" viewBox="0 0 300 300" aria-hidden="true"><use href="#burst" width="300" height="300" style="color:#FFD60A"/><use href="#i-phone" x="65" y="45" width="170" height="170"/><rect x="35" y="228" width="230" height="56" rx="16" fill="#fff" stroke="#111" stroke-width="4"/><text x="150" y="267" text-anchor="middle" font-size="30" fill="#111">叮！新訊息</text></svg>
   <h2><small>WHY</small><br>為什麼現在特別需要？</h2>
   <ul>
     <li>資訊來源從「少數媒體」變成「人人都能發布」</li>
@@ -180,11 +219,11 @@ body.show-notes #notes{display:block}
 <section class="slide" data-title="資訊失序三類型">
   <h2><small>INFORMATION DISORDER</small><br>三種「不對勁」的資訊</h2>
   <div class="grid g3">
-    <div class="card w"><h3>錯誤資訊<br><span class="url">Misinformation</span></h3>
+    <div class="card w"><h3 class="f"><svg class="ic"><use href="#i-bubble"/></svg><span>錯誤資訊<br><span class="url">Misinformation</span></span></h3>
       <p>內容有誤，但散布者<b>不知情、也沒有傷害意圖</b>。例：好心轉傳過期的消息。</p></div>
-    <div class="card b"><h3>假訊息<br><span class="url">Disinformation</span></h3>
+    <div class="card b"><h3 class="f"><svg class="ic"><use href="#i-mask"/></svg><span>假訊息<br><span class="url">Disinformation</span></span></h3>
       <p>內容有誤，且<b>刻意</b>製造或散布，意圖造成傷害（含誤導大眾）。例：偽造的公告。</p></div>
-    <div class="card"><h3>惡意揭露<br><span class="url">Malinformation</span></h3>
+    <div class="card"><h3 class="f"><svg class="ic"><use href="#i-lock"/></svg><span>惡意揭露<br><span class="url">Malinformation</span></span></h3>
       <p>內容可能是真的，但<b>為了傷害他人</b>而公開。例：洩漏私人資料。</p></div>
   </div>
   <div class="callout">判斷關鍵：內容真假 ＋ 有沒有傷害意圖</div>
@@ -192,7 +231,8 @@ body.show-notes #notes{display:block}
 </section>
 
 <!-- 5 五個核心提問 -->
-<section class="slide" data-title="五個核心提問">
+<section class="slide hw" data-title="五個核心提問">
+  <svg class="hero" viewBox="0 0 300 300" aria-hidden="true"><use href="#burst" width="300" height="300" style="color:#FF5FA2"/><use href="#i-magnifier" x="65" y="45" width="170" height="170"/><rect x="35" y="228" width="230" height="56" rx="16" fill="#fff" stroke="#111" stroke-width="4"/><text x="150" y="267" text-anchor="middle" font-size="30" fill="#111">誰？為什麼？</text></svg>
   <h2><small>FIVE KEY QUESTIONS</small><br>看任何訊息，先問這五題</h2>
   <div class="grid" style="gap:12px">
     <div class="row"><span class="num">1</span><p><b>誰</b>創作了這則訊息？</p></div>
@@ -208,10 +248,10 @@ body.show-notes #notes{display:block}
 <section class="slide" data-title="SIFT 四步驟">
   <h2><small>SIFT</small><br>遇到可疑訊息：四個動作</h2>
   <div class="grid g4">
-    <div class="card"><h3>S 停</h3><p>Stop。先別轉、別留言，注意自己的情緒反應。</p></div>
-    <div class="card g"><h3>I 查來源</h3><p>Investigate the source。這個發布者是誰？專業與立場為何？</p></div>
-    <div class="card w"><h3>F 找更好的報導</h3><p>Find better coverage。看其他可信來源怎麼說。</p></div>
-    <div class="card b"><h3>T 追原始</h3><p>Trace claims, quotes, and media to the original context。回到原始脈絡。</p></div>
+    <div class="card"><svg class="ic blk"><use href="#i-hand"/></svg><h3>S 停</h3><p>Stop。先別轉、別留言，注意自己的情緒反應。</p></div>
+    <div class="card g"><svg class="ic blk"><use href="#i-magnifier"/></svg><h3>I 查來源</h3><p>Investigate the source。這個發布者是誰？專業與立場為何？</p></div>
+    <div class="card w"><svg class="ic blk"><use href="#i-news"/></svg><h3>F 找更好的報導</h3><p>Find better coverage。看其他可信來源怎麼說。</p></div>
+    <div class="card b"><svg class="ic blk"><use href="#i-chain"/></svg><h3>T 追原始</h3><p>Trace claims, quotes, and media to the original context。回到原始脈絡。</p></div>
   </div>
   <div class="callout">SIFT 由 Mike Caulfield 提出，目標是「快速、可重複」，不是徹底調查。</div>
   <aside class="notes">強調順序：先停，再查。多數人跳過第一步。可以用 30 秒計時，請學員只做 S 與 I，感受「短時間查來源」的效果。原文見「參考資料」頁。</aside>
@@ -221,9 +261,9 @@ body.show-notes #notes{display:block}
 <section class="slide" data-title="橫向閱讀">
   <h2><small>LATERAL READING</small><br>離開頁面，才看得清楚頁面</h2>
   <div class="grid g2">
-    <div class="card b"><h3>縱向閱讀（常見做法）</h3>
+    <div class="card b"><h3 class="f"><svg class="ic"><use href="#i-news"/></svg>縱向閱讀（常見做法）</h3>
       <ul><li>一直讀這個網站自己的「關於我們」</li><li>用版面是否專業來判斷</li><li>被網站自己說的話說服</li></ul></div>
-    <div class="card g"><h3>橫向閱讀（建議做法）</h3>
+    <div class="card g"><h3 class="f"><svg class="ic"><use href="#i-tabs"/></svg>橫向閱讀（建議做法）</h3>
       <ul><li>開新分頁，搜尋這個來源的名稱</li><li>看第三方如何評價它</li><li>再回來決定要不要相信</li></ul></div>
   </div>
   <div class="callout">問的不是「它說自己是誰」，而是「別人怎麼說它」。</div>
@@ -232,20 +272,22 @@ body.show-notes #notes{display:block}
 
 <!-- 8 操弄手法 -->
 <section class="slide" data-title="常見操弄手法">
+  <svg class="qhero" viewBox="0 0 150 150" aria-hidden="true"><use href="#burst" width="150" height="150" style="color:#FF5FA2"/><use href="#i-warning" x="35" y="35" width="80" height="80"/></svg>
   <h2><small>COMMON TACTICS</small><br>常見的誤導手法</h2>
   <div class="grid g3" style="gap:16px">
-    <div class="card w"><h3>情緒標題</h3><p>用憤怒、恐懼、驚奇逼你先轉再想。</p></div>
-    <div class="card p"><h3>斷章取義</h3><p>截取一句話或一段畫面，改變原意。</p></div>
-    <div class="card c"><h3>舊圖新用</h3><p>真實的舊照片，被配上新事件的說明。</p></div>
-    <div class="card b"><h3>偽造權威</h3><p>「專家說」「某醫師表示」，卻沒有名字與出處。</p></div>
-    <div class="card g"><h3>以偏概全</h3><p>用單一個案暗示整體趨勢。</p></div>
-    <div class="card"><h3>假兩難</h3><p>把複雜問題簡化成「不是 A 就是 B」。</p></div>
+    <div class="card w"><h3 class="f"><svg class="ic"><use href="#i-megaphone"/></svg>情緒標題</h3><p>用憤怒、恐懼、驚奇逼你先轉再想。</p></div>
+    <div class="card p"><h3 class="f"><svg class="ic"><use href="#i-scissors"/></svg>斷章取義</h3><p>截取一句話或一段畫面，改變原意。</p></div>
+    <div class="card c"><h3 class="f"><svg class="ic"><use href="#i-photo"/></svg>舊圖新用</h3><p>真實的舊照片，被配上新事件的說明。</p></div>
+    <div class="card b"><h3 class="f"><svg class="ic"><use href="#i-mask"/></svg>偽造權威</h3><p>「專家說」「某醫師表示」，卻沒有名字與出處。</p></div>
+    <div class="card g"><h3 class="f"><svg class="ic"><use href="#i-magnifier"/></svg>以偏概全</h3><p>用單一個案暗示整體趨勢。</p></div>
+    <div class="card"><h3 class="f"><svg class="ic"><use href="#i-fork"/></svg>假兩難</h3><p>把複雜問題簡化成「不是 A 就是 B」。</p></div>
   </div>
   <aside class="notes">每個手法請學員各想一個自己看過的例子。提醒：看到這些特徵不代表一定是假的，而是「需要查證的訊號」。</aside>
 </section>
 
 <!-- 9 圖像影片 -->
-<section class="slide" data-title="圖像與影片查證">
+<section class="slide hw" data-title="圖像與影片查證">
+  <svg class="hero" viewBox="0 0 300 300" aria-hidden="true"><use href="#burst" width="300" height="300" style="color:#00B4D8"/><use href="#i-photo" x="40" y="50" width="150" height="150"/><use href="#i-magnifier" x="130" y="105" width="120" height="120"/><rect x="35" y="228" width="230" height="56" rx="16" fill="#fff" stroke="#111" stroke-width="4"/><text x="150" y="267" text-anchor="middle" font-size="30" fill="#111">圖也要查</text></svg>
   <h2><small>IMAGES &amp; VIDEO</small><br>圖與影片，也要查</h2>
   <ul>
     <li>用<span class="hl">反向圖片搜尋</span>找<b>較早出現</b>的版本與日期（結果不保證是最早版本）</li>
@@ -259,11 +301,12 @@ body.show-notes #notes{display:block}
 
 <!-- 10 AI -->
 <section class="slide" data-title="AI 生成內容">
+  <svg class="qhero" viewBox="0 0 150 150" aria-hidden="true"><use href="#burst" width="150" height="150" style="color:#00B4D8"/><use href="#i-robot" x="35" y="35" width="80" height="80"/></svg>
   <h2><small>AI-GENERATED CONTENT</small><br>AI 生成內容：不能只靠「看起來怪不怪」</h2>
   <div class="grid g2">
-    <div class="card b"><h3>不可靠的判斷法</h3>
+    <div class="card b"><h3 class="f"><svg class="ic"><use href="#i-warning"/></svg>不可靠的判斷法</h3>
       <ul><li>「手指數量不對」之類的瑕疵會隨技術進步消失</li><li>憑直覺覺得「很真」</li></ul></div>
-    <div class="card g"><h3>較可靠的做法</h3>
+    <div class="card g"><h3 class="f"><svg class="ic"><use href="#i-shield"/></svg>較可靠的做法</h3>
       <ul><li>追來源與<b>原始發布者</b></li><li>看有沒有可信媒體或當事人證實</li><li>留意是否標示為 AI 生成</li></ul></div>
   </div>
   <div class="callout">重點從「像不像」轉成「<b>誰說的、能不能被證實</b>」。</div>
@@ -271,7 +314,8 @@ body.show-notes #notes{display:block}
 </section>
 
 <!-- 11 演算法 -->
-<section class="slide" data-title="演算法與同溫層">
+<section class="slide hw" data-title="演算法與同溫層">
+  <svg class="hero s" viewBox="0 0 300 300" aria-hidden="true"><use href="#burst" width="300" height="300" style="color:#FFD60A"/><use href="#i-loop" x="70" y="50" width="160" height="160"/><rect x="35" y="228" width="230" height="56" rx="16" fill="#fff" stroke="#111" stroke-width="4"/><text x="150" y="267" text-anchor="middle" font-size="30" fill="#111">同溫層</text></svg>
   <h2><small>ALGORITHMS</small><br>你看到的，是被挑過的</h2>
   <ul>
     <li>平台會依你過去的互動，推送類似內容</li>
@@ -279,9 +323,9 @@ body.show-notes #notes{display:block}
     <li>情緒強烈的內容，常常更容易被互動與分享</li>
   </ul>
   <div class="grid g3" style="margin-top:16px;flex:none">
-    <div class="card"><h3>主動搜尋</h3><p>不只看推薦，自己搜關鍵字。</p></div>
-    <div class="card g"><h3>多元來源</h3><p>刻意追蹤立場不同的可信媒體。</p></div>
-    <div class="card w"><h3>留意感受</h3><p>覺得「正中下懷」時，多查一次。</p></div>
+    <div class="card"><h3 class="f"><svg class="ic"><use href="#i-magnifier"/></svg>主動搜尋</h3><p>不只看推薦，自己搜關鍵字。</p></div>
+    <div class="card g"><h3 class="f"><svg class="ic"><use href="#i-news"/></svg>多元來源</h3><p>刻意追蹤立場不同的可信媒體。</p></div>
+    <div class="card w"><h3 class="f"><svg class="ic"><use href="#i-eye"/></svg>留意感受</h3><p>覺得「正中下懷」時，多查一次。</p></div>
   </div>
   <aside class="notes">請學員打開手機首頁，看推薦內容前五則的主題與立場，簡單討論「為什麼我會看到這些」。</aside>
 </section>
@@ -289,6 +333,7 @@ body.show-notes #notes{display:block}
 <!-- 12-17 小考 -->
 <section class="slide quiz" data-title="小考 1" data-answer="0"
   data-why="內容有誤（過期通知），轉傳者不知情且出於好意、沒有傷害意圖，所以是錯誤資訊（misinformation）。">
+  <svg class="qhero" viewBox="0 0 150 150" aria-hidden="true"><use href="#burst" width="150" height="150" style="color:#FFD60A"/><use href="#i-bubble" x="35" y="35" width="80" height="80"/></svg>
   <h2><small>QUIZ 1 / 6</small></h2>
   <p class="qtext">阿姨看到一則「明天停水」的通知，不知道那是去年的舊消息（實際上明天並不會停水），出於好意轉到家族群組。這屬於？</p>
   <div class="opts">
@@ -303,6 +348,7 @@ body.show-notes #notes{display:block}
 
 <section class="slide quiz" data-title="小考 2" data-answer="1"
   data-why="內容是偽造的，且是刻意製造並散布、意圖誤導並造成傷害（製造恐慌），所以是假訊息（disinformation）。">
+  <svg class="qhero" viewBox="0 0 150 150" aria-hidden="true"><use href="#burst" width="150" height="150" style="color:#FF5FA2"/><use href="#i-mask" x="35" y="35" width="80" height="80"/></svg>
   <h2><small>QUIZ 2 / 6</small></h2>
   <p class="qtext">有人明知內容是假的，仍偽造一份「政府公告」並大量散布，想誤導民眾、製造恐慌。這屬於？</p>
   <div class="opts">
@@ -317,6 +363,7 @@ body.show-notes #notes{display:block}
 
 <section class="slide quiz" data-title="小考 3" data-answer="2"
   data-why="內容可能是真的（私人資料），但公開的目的是傷害他人，這是惡意揭露（malinformation）。">
+  <svg class="qhero" viewBox="0 0 150 150" aria-hidden="true"><use href="#burst" width="150" height="150" style="color:#00B4D8"/><use href="#i-lock" x="35" y="35" width="80" height="80"/></svg>
   <h2><small>QUIZ 3 / 6</small></h2>
   <p class="qtext">有人把前同事真實的私人住址與病歷公開在網路上，目的是讓對方難堪。這屬於？</p>
   <div class="opts">
@@ -331,6 +378,7 @@ body.show-notes #notes{display:block}
 
 <section class="slide quiz" data-title="小考 4" data-answer="1"
   data-why="SIFT 的第一步是 Stop：先別轉、別留言，注意自己的情緒反應。">
+  <svg class="qhero" viewBox="0 0 150 150" aria-hidden="true"><use href="#burst" width="150" height="150" style="color:#FFD60A"/><use href="#i-hand" x="35" y="35" width="80" height="80"/></svg>
   <h2><small>QUIZ 4 / 6</small></h2>
   <p class="qtext">看到一則讓你很生氣的訊息，依照 SIFT，<span class="hl">第一步</span>應該做什麼？</p>
   <div class="opts">
@@ -345,6 +393,7 @@ body.show-notes #notes{display:block}
 
 <section class="slide quiz" data-title="小考 5" data-answer="0"
   data-why="橫向閱讀是離開原頁面，另開分頁搜尋該來源，看第三方怎麼評價，而不是只聽網站自己怎麼說。">
+  <svg class="qhero" viewBox="0 0 150 150" aria-hidden="true"><use href="#burst" width="150" height="150" style="color:#22A06B"/><use href="#i-tabs" x="35" y="35" width="80" height="80"/></svg>
   <h2><small>QUIZ 5 / 6</small></h2>
   <p class="qtext">遇到一個陌生網站，下列哪一個做法最符合「橫向閱讀」？</p>
   <div class="opts">
@@ -359,6 +408,7 @@ body.show-notes #notes{display:block}
 
 <section class="slide quiz" data-title="小考 6" data-answer="3"
   data-why="反向圖片搜尋只涵蓋已被索引的內容，找不到不代表是假的，只能說還需要更多線索，例如來源、時間、地點與其他報導。">
+  <svg class="qhero" viewBox="0 0 150 150" aria-hidden="true"><use href="#burst" width="150" height="150" style="color:#FF5FA2"/><use href="#i-photo" x="30" y="30" width="62" height="62"/><use href="#i-magnifier" x="62" y="60" width="56" height="56"/></svg>
   <h2><small>QUIZ 6 / 6</small></h2>
   <p class="qtext">你對一張照片做了反向圖片搜尋，沒有找到任何相符的結果。最合理的結論是？</p>
   <div class="opts">
@@ -372,7 +422,8 @@ body.show-notes #notes{display:block}
 </section>
 
 <!-- 18 活動 -->
-<section class="slide" data-title="課堂活動">
+<section class="slide hw" data-title="課堂活動">
+  <svg class="hero" viewBox="0 0 300 300" aria-hidden="true"><use href="#burst" width="300" height="300" style="color:#22A06B"/><use href="#i-people" x="60" y="50" width="180" height="180"/><rect x="35" y="228" width="230" height="56" rx="16" fill="#fff" stroke="#111" stroke-width="4"/><text x="150" y="267" text-anchor="middle" font-size="30" fill="#111">五分鐘查證！</text></svg>
   <h2><small>ACTIVITY · 25 MIN</small><br>分組演練：一則訊息，五分鐘查證</h2>
   <div class="grid" style="gap:12px">
     <div class="row"><span class="num">1</span><p>每組領一則訊息（講者事先準備，含真有假）</p></div>
@@ -388,13 +439,13 @@ body.show-notes #notes{display:block}
 <section class="slide" data-title="查證工具">
   <h2><small>TOOLS</small><br>可以直接用的查證資源</h2>
   <div class="grid g2" style="flex:none">
-    <div class="card g"><h3>台灣事實查核組織</h3>
+    <div class="card g"><h3 class="f"><svg class="ic"><use href="#i-shield"/></svg>台灣事實查核組織</h3>
       <ul>
         <li><a href="https://tfc-taiwan.org.tw/" target="_blank" rel="noopener noreferrer">台灣事實查核中心</a><br><span class="url">tfc-taiwan.org.tw</span></li>
         <li><a href="https://www.mygopen.com/" target="_blank" rel="noopener noreferrer">MyGoPen</a><br><span class="url">www.mygopen.com</span></li>
         <li><a href="https://cofacts.tw/" target="_blank" rel="noopener noreferrer">Cofacts 真的假的</a><br><span class="url">cofacts.tw</span></li>
       </ul></div>
-    <div class="card w"><h3>通用技巧</h3>
+    <div class="card w"><h3 class="f"><svg class="ic"><use href="#i-magnifier"/></svg>通用技巧</h3>
       <ul><li>反向圖片搜尋</li><li>搜尋「訊息關鍵句 ＋ 查證」</li><li>查官方機關網站公告</li></ul></div>
   </div>
   <div class="callout">連結於 2026-12-08 檢查可開啟；網站可能改版，使用前請再確認。</div>
@@ -402,7 +453,8 @@ body.show-notes #notes{display:block}
 </section>
 
 <!-- 20 行動清單 -->
-<section class="slide" data-title="行動清單">
+<section class="slide hw" data-title="行動清單">
+  <svg class="hero" viewBox="0 0 300 300" aria-hidden="true"><use href="#burst" width="300" height="300" style="color:#FFD60A"/><use href="#i-clipboard" x="65" y="45" width="170" height="170"/><rect x="35" y="228" width="230" height="56" rx="16" fill="#fff" stroke="#111" stroke-width="4"/><text x="150" y="267" text-anchor="middle" font-size="30" fill="#111">帶回去做</text></svg>
   <h2><small>TAKE HOME</small><br>帶回去的行動清單</h2>
   <ul>
     <li>轉傳之前，<b>先停 10 秒</b></li>
@@ -435,6 +487,7 @@ body.show-notes #notes{display:block}
     <p class="sub" style="margin-top:32px">停一下、查來源、找佐證、追原始</p>
     <p class="sub"><b>謝謝大家｜紅焰教學</b></p>
   </div>
+  <svg class="deco" viewBox="0 0 340 190" aria-hidden="true"><use href="#i-people" x="10" y="10" width="170" height="170"/><use href="#i-shield" x="190" y="30" width="140" height="140"/></svg>
   <aside class="notes">收尾：回到開場的問題。邀請學員分享今天最有用的一個方法，並預告後續資源。</aside>
 </section>
 
