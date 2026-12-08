@@ -701,6 +701,11 @@ deck/
     else if(k==='n'||k==='N'){document.body.classList.toggle('show-notes');}
     else if(k==='f'||k==='F'){fullscreen();}
   });
+  [].forEach.call(document.querySelectorAll('a.ext'),function(l){l.addEventListener('click',function(e){
+    e.preventDefault();e.stopPropagation();
+    var w=window.open(l.href,'_blank','noopener');
+    if(!w){l.target='_blank';}
+  });});
   document.getElementById('viewport').addEventListener('click',function(e){
     if(notes.contains(e.target)||tocOpen()||(e.target.closest&&e.target.closest('a')))return;
     var x=e.clientX/window.innerWidth;show(x<0.3?cur-1:cur+1);
