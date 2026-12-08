@@ -17,7 +17,7 @@ html,body{height:100%;background:#2a2a2a;color:var(--ink);overflow:hidden;
   transform-origin:center center;perspective:2400px;background:var(--paper)}
 
 /* ---------- slide base: light paper + halftone ---------- */
-.slide{position:absolute;inset:0;padding:92px 72px 52px;display:none;flex-direction:column;
+.slide{position:absolute;inset:0;padding:92px 72px 92px;display:none;flex-direction:column;
   background-color:var(--paper);
   background-image:radial-gradient(rgba(230,57,70,.17) 18%,transparent 20%);
   background-size:16px 16px;backface-visibility:hidden;z-index:2}
@@ -72,8 +72,14 @@ a:hover{background:var(--yellow)}
 .hero{position:absolute!important;right:56px;top:112px;width:290px;height:290px;z-index:1}
 .hero.s{width:230px;height:230px;top:100px}
 .hero text{font-family:inherit;font-weight:900}
-.qhero{position:absolute!important;right:56px;top:96px;width:140px;height:140px;z-index:1}
-.deco{position:absolute!important;right:56px;bottom:46px;width:340px;height:190px;z-index:1}
+.hero.l{right:auto;left:56px;top:150px}
+.hero.m{top:190px}
+.hero.b{top:270px}
+.hl>h2,.hl>ul,.hl>.grid:not(.g3){margin-left:380px}
+.qhero{position:absolute!important;right:44px;top:96px;width:130px;height:130px;z-index:1}
+.qhero.m{top:250px}
+.qhero.b{top:400px}
+.deco{position:absolute!important;right:60px;bottom:96px;width:300px;height:168px;z-index:1}
 .hw ul,.hw>.grid:not(.g3){max-width:760px}
 .quiz .qtext,.quiz .opts{max-width:930px}
 .slide.pop .hero,.slide.pop .qhero,.slide.pop .deco{animation:pop .55s .1s cubic-bezier(.2,1.4,.4,1) both}
@@ -203,7 +209,7 @@ body.show-notes #notes{display:block}
 
 <!-- 3 為什麼 -->
 <section class="slide hw" data-title="為什麼要學">
-  <svg class="hero" viewBox="0 0 300 300" aria-hidden="true"><use href="#burst" width="300" height="300" style="color:#FFD60A"/><use href="#i-phone" x="65" y="45" width="170" height="170"/><rect x="35" y="228" width="230" height="56" rx="16" fill="#fff" stroke="#111" stroke-width="4"/><text x="150" y="267" text-anchor="middle" font-size="30" fill="#111">叮！新訊息</text></svg>
+  <svg class="hero m" style="rotate:3deg" viewBox="0 0 300 300" aria-hidden="true"><use href="#burst" width="300" height="300" style="color:#FFD60A"/><use href="#i-phone" x="65" y="45" width="170" height="170"/><rect x="35" y="228" width="230" height="56" rx="16" fill="#fff" stroke="#111" stroke-width="4"/><text x="150" y="267" text-anchor="middle" font-size="30" fill="#111">叮！新訊息</text></svg>
   <h2><small>WHY</small><br>為什麼現在特別需要？</h2>
   <ul>
     <li>資訊來源從「少數媒體」變成「人人都能發布」</li>
@@ -231,8 +237,8 @@ body.show-notes #notes{display:block}
 </section>
 
 <!-- 5 五個核心提問 -->
-<section class="slide hw" data-title="五個核心提問">
-  <svg class="hero" viewBox="0 0 300 300" aria-hidden="true"><use href="#burst" width="300" height="300" style="color:#FF5FA2"/><use href="#i-magnifier" x="65" y="45" width="170" height="170"/><rect x="35" y="228" width="230" height="56" rx="16" fill="#fff" stroke="#111" stroke-width="4"/><text x="150" y="267" text-anchor="middle" font-size="30" fill="#111">誰？為什麼？</text></svg>
+<section class="slide hw hl" data-title="五個核心提問">
+  <svg class="hero l" style="rotate:-4deg" viewBox="0 0 300 300" aria-hidden="true"><use href="#burst" width="300" height="300" style="color:#FF5FA2"/><use href="#i-magnifier" x="65" y="45" width="170" height="170"/><rect x="35" y="228" width="230" height="56" rx="16" fill="#fff" stroke="#111" stroke-width="4"/><text x="150" y="267" text-anchor="middle" font-size="30" fill="#111">誰？為什麼？</text></svg>
   <h2><small>FIVE KEY QUESTIONS</small><br>看任何訊息，先問這五題</h2>
   <div class="grid" style="gap:12px">
     <div class="row"><span class="num">1</span><p><b>誰</b>創作了這則訊息？</p></div>
@@ -272,7 +278,7 @@ body.show-notes #notes{display:block}
 
 <!-- 8 操弄手法 -->
 <section class="slide" data-title="常見操弄手法">
-  <svg class="qhero" viewBox="0 0 150 150" aria-hidden="true"><use href="#burst" width="150" height="150" style="color:#FF5FA2"/><use href="#i-warning" x="35" y="35" width="80" height="80"/></svg>
+  <svg class="qhero" style="rotate:6deg" viewBox="0 0 150 150" aria-hidden="true"><use href="#burst" width="150" height="150" style="color:#FF5FA2"/><use href="#i-warning" x="35" y="35" width="80" height="80"/></svg>
   <h2><small>COMMON TACTICS</small><br>常見的誤導手法</h2>
   <div class="grid g3" style="gap:16px">
     <div class="card w"><h3 class="f"><svg class="ic"><use href="#i-megaphone"/></svg>情緒標題</h3><p>用憤怒、恐懼、驚奇逼你先轉再想。</p></div>
@@ -287,7 +293,7 @@ body.show-notes #notes{display:block}
 
 <!-- 9 圖像影片 -->
 <section class="slide hw" data-title="圖像與影片查證">
-  <svg class="hero" viewBox="0 0 300 300" aria-hidden="true"><use href="#burst" width="300" height="300" style="color:#00B4D8"/><use href="#i-photo" x="40" y="50" width="150" height="150"/><use href="#i-magnifier" x="130" y="105" width="120" height="120"/><rect x="35" y="228" width="230" height="56" rx="16" fill="#fff" stroke="#111" stroke-width="4"/><text x="150" y="267" text-anchor="middle" font-size="30" fill="#111">圖也要查</text></svg>
+  <svg class="hero" style="rotate:4deg" viewBox="0 0 300 300" aria-hidden="true"><use href="#burst" width="300" height="300" style="color:#00B4D8"/><use href="#i-photo" x="40" y="50" width="150" height="150"/><use href="#i-magnifier" x="130" y="105" width="120" height="120"/><rect x="35" y="228" width="230" height="56" rx="16" fill="#fff" stroke="#111" stroke-width="4"/><text x="150" y="267" text-anchor="middle" font-size="30" fill="#111">圖也要查</text></svg>
   <h2><small>IMAGES &amp; VIDEO</small><br>圖與影片，也要查</h2>
   <ul>
     <li>用<span class="hl">反向圖片搜尋</span>找<b>較早出現</b>的版本與日期（結果不保證是最早版本）</li>
@@ -301,7 +307,7 @@ body.show-notes #notes{display:block}
 
 <!-- 10 AI -->
 <section class="slide" data-title="AI 生成內容">
-  <svg class="qhero" viewBox="0 0 150 150" aria-hidden="true"><use href="#burst" width="150" height="150" style="color:#00B4D8"/><use href="#i-robot" x="35" y="35" width="80" height="80"/></svg>
+  <svg class="qhero" style="rotate:-5deg" viewBox="0 0 150 150" aria-hidden="true"><use href="#burst" width="150" height="150" style="color:#00B4D8"/><use href="#i-robot" x="35" y="35" width="80" height="80"/></svg>
   <h2><small>AI-GENERATED CONTENT</small><br>AI 生成內容：不能只靠「看起來怪不怪」</h2>
   <div class="grid g2">
     <div class="card b"><h3 class="f"><svg class="ic"><use href="#i-warning"/></svg>不可靠的判斷法</h3>
@@ -314,8 +320,8 @@ body.show-notes #notes{display:block}
 </section>
 
 <!-- 11 演算法 -->
-<section class="slide hw" data-title="演算法與同溫層">
-  <svg class="hero s" viewBox="0 0 300 300" aria-hidden="true"><use href="#burst" width="300" height="300" style="color:#FFD60A"/><use href="#i-loop" x="70" y="50" width="160" height="160"/><rect x="35" y="228" width="230" height="56" rx="16" fill="#fff" stroke="#111" stroke-width="4"/><text x="150" y="267" text-anchor="middle" font-size="30" fill="#111">同溫層</text></svg>
+<section class="slide hw hl" data-title="演算法與同溫層">
+  <svg class="hero s l" style="rotate:3deg" viewBox="0 0 300 300" aria-hidden="true"><use href="#burst" width="300" height="300" style="color:#FFD60A"/><use href="#i-loop" x="70" y="50" width="160" height="160"/><rect x="35" y="228" width="230" height="56" rx="16" fill="#fff" stroke="#111" stroke-width="4"/><text x="150" y="267" text-anchor="middle" font-size="30" fill="#111">同溫層</text></svg>
   <h2><small>ALGORITHMS</small><br>你看到的，是被挑過的</h2>
   <ul>
     <li>平台會依你過去的互動，推送類似內容</li>
@@ -333,7 +339,7 @@ body.show-notes #notes{display:block}
 <!-- 12-17 小考 -->
 <section class="slide quiz" data-title="小考 1" data-answer="0"
   data-why="內容有誤（過期通知），轉傳者不知情且出於好意、沒有傷害意圖，所以是錯誤資訊（misinformation）。">
-  <svg class="qhero" viewBox="0 0 150 150" aria-hidden="true"><use href="#burst" width="150" height="150" style="color:#FFD60A"/><use href="#i-bubble" x="35" y="35" width="80" height="80"/></svg>
+  <svg class="qhero" style="rotate:-4deg" viewBox="0 0 150 150" aria-hidden="true"><use href="#burst" width="150" height="150" style="color:#FFD60A"/><use href="#i-bubble" x="35" y="35" width="80" height="80"/></svg>
   <h2><small>QUIZ 1 / 6</small></h2>
   <p class="qtext">阿姨看到一則「明天停水」的通知，不知道那是去年的舊消息（實際上明天並不會停水），出於好意轉到家族群組。這屬於？</p>
   <div class="opts">
@@ -348,7 +354,7 @@ body.show-notes #notes{display:block}
 
 <section class="slide quiz" data-title="小考 2" data-answer="1"
   data-why="內容是偽造的，且是刻意製造並散布、意圖誤導並造成傷害（製造恐慌），所以是假訊息（disinformation）。">
-  <svg class="qhero" viewBox="0 0 150 150" aria-hidden="true"><use href="#burst" width="150" height="150" style="color:#FF5FA2"/><use href="#i-mask" x="35" y="35" width="80" height="80"/></svg>
+  <svg class="qhero m" style="rotate:5deg" viewBox="0 0 150 150" aria-hidden="true"><use href="#burst" width="150" height="150" style="color:#FF5FA2"/><use href="#i-mask" x="35" y="35" width="80" height="80"/></svg>
   <h2><small>QUIZ 2 / 6</small></h2>
   <p class="qtext">有人明知內容是假的，仍偽造一份「政府公告」並大量散布，想誤導民眾、製造恐慌。這屬於？</p>
   <div class="opts">
@@ -363,7 +369,7 @@ body.show-notes #notes{display:block}
 
 <section class="slide quiz" data-title="小考 3" data-answer="2"
   data-why="內容可能是真的（私人資料），但公開的目的是傷害他人，這是惡意揭露（malinformation）。">
-  <svg class="qhero" viewBox="0 0 150 150" aria-hidden="true"><use href="#burst" width="150" height="150" style="color:#00B4D8"/><use href="#i-lock" x="35" y="35" width="80" height="80"/></svg>
+  <svg class="qhero b" style="rotate:-3deg" viewBox="0 0 150 150" aria-hidden="true"><use href="#burst" width="150" height="150" style="color:#00B4D8"/><use href="#i-lock" x="35" y="35" width="80" height="80"/></svg>
   <h2><small>QUIZ 3 / 6</small></h2>
   <p class="qtext">有人把前同事真實的私人住址與病歷公開在網路上，目的是讓對方難堪。這屬於？</p>
   <div class="opts">
@@ -378,7 +384,7 @@ body.show-notes #notes{display:block}
 
 <section class="slide quiz" data-title="小考 4" data-answer="1"
   data-why="SIFT 的第一步是 Stop：先別轉、別留言，注意自己的情緒反應。">
-  <svg class="qhero" viewBox="0 0 150 150" aria-hidden="true"><use href="#burst" width="150" height="150" style="color:#FFD60A"/><use href="#i-hand" x="35" y="35" width="80" height="80"/></svg>
+  <svg class="qhero" style="rotate:7deg" viewBox="0 0 150 150" aria-hidden="true"><use href="#burst" width="150" height="150" style="color:#FFD60A"/><use href="#i-hand" x="35" y="35" width="80" height="80"/></svg>
   <h2><small>QUIZ 4 / 6</small></h2>
   <p class="qtext">看到一則讓你很生氣的訊息，依照 SIFT，<span class="hl">第一步</span>應該做什麼？</p>
   <div class="opts">
@@ -393,7 +399,7 @@ body.show-notes #notes{display:block}
 
 <section class="slide quiz" data-title="小考 5" data-answer="0"
   data-why="橫向閱讀是離開原頁面，另開分頁搜尋該來源，看第三方怎麼評價，而不是只聽網站自己怎麼說。">
-  <svg class="qhero" viewBox="0 0 150 150" aria-hidden="true"><use href="#burst" width="150" height="150" style="color:#22A06B"/><use href="#i-tabs" x="35" y="35" width="80" height="80"/></svg>
+  <svg class="qhero m" style="rotate:-6deg" viewBox="0 0 150 150" aria-hidden="true"><use href="#burst" width="150" height="150" style="color:#22A06B"/><use href="#i-tabs" x="35" y="35" width="80" height="80"/></svg>
   <h2><small>QUIZ 5 / 6</small></h2>
   <p class="qtext">遇到一個陌生網站，下列哪一個做法最符合「橫向閱讀」？</p>
   <div class="opts">
@@ -408,7 +414,7 @@ body.show-notes #notes{display:block}
 
 <section class="slide quiz" data-title="小考 6" data-answer="3"
   data-why="反向圖片搜尋只涵蓋已被索引的內容，找不到不代表是假的，只能說還需要更多線索，例如來源、時間、地點與其他報導。">
-  <svg class="qhero" viewBox="0 0 150 150" aria-hidden="true"><use href="#burst" width="150" height="150" style="color:#FF5FA2"/><use href="#i-photo" x="30" y="30" width="62" height="62"/><use href="#i-magnifier" x="62" y="60" width="56" height="56"/></svg>
+  <svg class="qhero b" style="rotate:4deg" viewBox="0 0 150 150" aria-hidden="true"><use href="#burst" width="150" height="150" style="color:#FF5FA2"/><use href="#i-photo" x="30" y="30" width="62" height="62"/><use href="#i-magnifier" x="62" y="60" width="56" height="56"/></svg>
   <h2><small>QUIZ 6 / 6</small></h2>
   <p class="qtext">你對一張照片做了反向圖片搜尋，沒有找到任何相符的結果。最合理的結論是？</p>
   <div class="opts">
@@ -423,7 +429,7 @@ body.show-notes #notes{display:block}
 
 <!-- 18 活動 -->
 <section class="slide hw" data-title="課堂活動">
-  <svg class="hero" viewBox="0 0 300 300" aria-hidden="true"><use href="#burst" width="300" height="300" style="color:#22A06B"/><use href="#i-people" x="60" y="50" width="180" height="180"/><rect x="35" y="228" width="230" height="56" rx="16" fill="#fff" stroke="#111" stroke-width="4"/><text x="150" y="267" text-anchor="middle" font-size="30" fill="#111">五分鐘查證！</text></svg>
+  <svg class="hero" style="top:240px;width:250px;height:250px;rotate:-3deg" viewBox="0 0 300 300" aria-hidden="true"><use href="#burst" width="300" height="300" style="color:#22A06B"/><use href="#i-people" x="60" y="50" width="180" height="180"/><rect x="35" y="228" width="230" height="56" rx="16" fill="#fff" stroke="#111" stroke-width="4"/><text x="150" y="267" text-anchor="middle" font-size="30" fill="#111">五分鐘查證！</text></svg>
   <h2><small>ACTIVITY · 25 MIN</small><br>分組演練：一則訊息，五分鐘查證</h2>
   <div class="grid" style="gap:12px">
     <div class="row"><span class="num">1</span><p>每組領一則訊息（講者事先準備，含真有假）</p></div>
@@ -441,20 +447,20 @@ body.show-notes #notes{display:block}
   <div class="grid g2" style="flex:none">
     <div class="card g"><h3 class="f"><svg class="ic"><use href="#i-shield"/></svg>台灣事實查核組織</h3>
       <ul>
-        <li><a href="https://tfc-taiwan.org.tw/" target="_blank" rel="noopener noreferrer">台灣事實查核中心</a><br><span class="url">tfc-taiwan.org.tw</span></li>
-        <li><a href="https://www.mygopen.com/" target="_blank" rel="noopener noreferrer">MyGoPen</a><br><span class="url">www.mygopen.com</span></li>
-        <li><a href="https://cofacts.tw/" target="_blank" rel="noopener noreferrer">Cofacts 真的假的</a><br><span class="url">cofacts.tw</span></li>
+        <li><a href="https://tfc-taiwan.org.tw/" target="_blank" rel="noopener noreferrer">台灣事實查核中心</a> <span class="url">tfc-taiwan.org.tw</span></li>
+        <li><a href="https://www.mygopen.com/" target="_blank" rel="noopener noreferrer">MyGoPen</a> <span class="url">www.mygopen.com</span></li>
+        <li><a href="https://cofacts.tw/" target="_blank" rel="noopener noreferrer">Cofacts 真的假的</a> <span class="url">cofacts.tw</span></li>
       </ul></div>
     <div class="card w"><h3 class="f"><svg class="ic"><use href="#i-magnifier"/></svg>通用技巧</h3>
       <ul><li>反向圖片搜尋</li><li>搜尋「訊息關鍵句 ＋ 查證」</li><li>查官方機關網站公告</li></ul></div>
   </div>
-  <div class="callout">連結於 2026-12-08 檢查可開啟；網站可能改版，使用前請再確認。</div>
+  <div class="callout">連結於 2026-12-08 檢查可開啟，使用前請再確認。</div>
   <aside class="notes">三個組織的網址皆已在 2026-12-08 實際開啟確認。點連結會開新分頁。提醒學員：查核組織也有判斷範圍與時效，沒查到不代表沒問題，仍要回到 SIFT。</aside>
 </section>
 
 <!-- 20 行動清單 -->
-<section class="slide hw" data-title="行動清單">
-  <svg class="hero" viewBox="0 0 300 300" aria-hidden="true"><use href="#burst" width="300" height="300" style="color:#FFD60A"/><use href="#i-clipboard" x="65" y="45" width="170" height="170"/><rect x="35" y="228" width="230" height="56" rx="16" fill="#fff" stroke="#111" stroke-width="4"/><text x="150" y="267" text-anchor="middle" font-size="30" fill="#111">帶回去做</text></svg>
+<section class="slide hw hl" data-title="行動清單">
+  <svg class="hero l" style="top:190px;rotate:5deg" viewBox="0 0 300 300" aria-hidden="true"><use href="#burst" width="300" height="300" style="color:#FFD60A"/><use href="#i-clipboard" x="65" y="45" width="170" height="170"/><rect x="35" y="228" width="230" height="56" rx="16" fill="#fff" stroke="#111" stroke-width="4"/><text x="150" y="267" text-anchor="middle" font-size="30" fill="#111">帶回去做</text></svg>
   <h2><small>TAKE HOME</small><br>帶回去的行動清單</h2>
   <ul>
     <li>轉傳之前，<b>先停 10 秒</b></li>
