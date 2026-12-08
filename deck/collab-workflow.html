@@ -50,6 +50,8 @@ html,body{height:100%;background:#262626;color:var(--ink);overflow:hidden;
 .c ul{padding-left:1.1em}
 .c .big{font-size:56px;font-weight:900;line-height:1}
 .c .tag{display:inline-block;font-size:16px;font-weight:900;letter-spacing:.1em;border:3px solid currentColor;padding:0 8px;margin-bottom:6px}
+.ext{display:inline-block;margin-top:8px;padding:8px 18px;background:var(--yel);color:var(--ink);border:4px solid var(--ink);font-weight:900;text-decoration:none;box-shadow:6px 6px 0 var(--ink)}
+.ext:hover,.ext:focus{background:var(--red);color:#fff;outline:none}
 .lead{font-size:24px;line-height:1.55;font-weight:700}
 .bigtext3 .c{padding:12px 18px}
 .bigtext3 .c h3{font-size:31px;margin-bottom:6px}
@@ -262,6 +264,7 @@ deck/
       <div class="c r"><span class="big">3</span><p>輪 Codex 審查</p></div>
     </div>
     <p style="font-size:20px">從深色 v1 到淡色普普風、3D 翻頁、內嵌插圖的定稿；以下逐步重現。</p>
+    <a class="ext" href="https://moodlela914.github.io/testclaude/deck/media-literacy.html" target="_blank" rel="noopener" style="font-size:24px">▶ 先看成果：媒體識讀簡報（線上版）</a>
   </div>
 </section>
 
@@ -559,6 +562,7 @@ deck/
       <div class="c y"><h3>紀錄</h3><p>檔案與 commit</p></div>
     </div>
     <p class="lead">謝謝大家｜紅焰教學</p>
+    <a class="ext" href="https://moodlela914.github.io/testclaude/deck/media-literacy.html" target="_blank" rel="noopener" style="font-size:20px;margin-top:0;padding:5px 14px">▶ 看成果：媒體識讀簡報（線上版）</a>
   </div>
 </section>
 
@@ -698,7 +702,7 @@ deck/
     else if(k==='f'||k==='F'){fullscreen();}
   });
   document.getElementById('viewport').addEventListener('click',function(e){
-    if(notes.contains(e.target)||tocOpen())return;
+    if(notes.contains(e.target)||tocOpen()||(e.target.closest&&e.target.closest('a')))return;
     var x=e.clientX/window.innerWidth;show(x<0.3?cur-1:cur+1);
   });
   window.addEventListener('beforeprint',function(){slides.forEach(function(s){loadShots(s);});});
