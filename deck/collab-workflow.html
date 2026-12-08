@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多 AI 協作實戰：分工、互審與一個真實案例｜紅焰教學</title>
+<style>
+:root{--paper:#F7F4EA;--ink:#111;--red:#D62718;--yel:#FFD200;--blu:#0B4EA2;--mute:#4a4a4a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#262626;color:var(--ink);overflow:hidden;
+  font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC","Heiti TC",system-ui,sans-serif}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1280px;height:720px;flex:none;overflow:hidden;transform-origin:center center;
+  perspective:2400px;background:var(--paper)}
+
+/* ---------- slide frame: rail + main (Mondrian grid) ---------- */
+.slide{position:absolute;inset:0;display:none;flex-direction:row;background:var(--paper);backface-visibility:hidden;z-index:2}
+.slide.rr{flex-direction:row-reverse}
+.slide.on{display:flex}
+.slide.under{z-index:1}
+.slide.flip-out,.slide.flip-in{z-index:3;transform-origin:left center;will-change:transform;box-shadow:24px 0 40px rgba(0,0,0,.35)}
+.slide.flip-out{animation:flipOut .72s cubic-bezier(.45,.05,.3,1) forwards}
+.slide.flip-in{animation:flipIn .72s cubic-bezier(.45,.05,.3,1) forwards}
+@keyframes flipOut{0%{transform:rotateY(0)}100%{transform:rotateY(-108deg);filter:brightness(.8)}}
+@keyframes flipIn{0%{transform:rotateY(-108deg);filter:brightness(.8)}100%{transform:rotateY(0)}}
+
+.rail{width:var(--W);flex:none;display:flex;flex-direction:column;gap:8px;background:var(--ink);border-right:8px solid var(--ink)}
+.rr .rail{border-right:0;border-left:8px solid var(--ink)}
+.rail i{display:block;position:relative;font-style:normal}
+.rail .bc{flex:0 0 var(--H);display:flex;align-items:center;gap:8px;padding:0 12px;font-weight:900;font-size:23px;letter-spacing:.08em;white-space:nowrap}
+.rail .bc svg{width:38px;height:38px;flex:none}
+.rail .cl{flex:1}
+.rail em{position:absolute;left:16px;top:12px;right:12px;font-style:normal;font-weight:900;font-size:19px;letter-spacing:.14em;line-height:1.3}
+.r{background:var(--red);color:#fff}.b{background:var(--blu);color:#fff}.y{background:var(--yel);color:var(--ink)}.w{background:#fff;color:var(--ink)}.k{background:var(--ink);color:#fff}
+
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.main>header{height:calc(var(--H) + 8px);flex:none;border-bottom:8px solid var(--ink);padding:0 40px;display:flex;flex-direction:column;justify-content:center}
+.main>header small{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:900;letter-spacing:.16em;margin-bottom:6px}
+.main>header small::before{content:"";width:16px;height:16px;background:var(--red);border:3px solid var(--ink)}
+.main>header h2{font-size:40px;line-height:1.2;font-weight:900}
+.main>header h1{font-size:56px;line-height:1.2;font-weight:900}
+.body{flex:1;min-height:0;padding:26px 44px 92px;display:flex;flex-direction:column;gap:16px;position:relative}
+
+/* ---------- components ---------- */
+.mg{display:grid;gap:8px;background:var(--ink);border:8px solid var(--ink)}
+.c{background:#fff;padding:12px 16px;min-width:0}
+.c.r{background:var(--red);color:#fff}.c.b{background:var(--blu);color:#fff}.c.y{background:var(--yel);color:var(--ink)}.c.k{background:var(--ink);color:#fff}
+.c h3{font-size:25px;font-weight:900;line-height:1.25;margin-bottom:6px}
+.c p,.c li{font-size:20px;line-height:1.5}
+.c ul{padding-left:1.1em}
+.c .big{font-size:56px;font-weight:900;line-height:1}
+.c .tag{display:inline-block;font-size:16px;font-weight:900;letter-spacing:.1em;border:3px solid currentColor;padding:0 8px;margin-bottom:6px}
+.lead{font-size:24px;line-height:1.55;font-weight:700}
+.mono{font-family:Consolas,"Courier New",monospace;font-size:19px;line-height:1.55;white-space:pre}
+.row2{display:grid;gap:18px;grid-template-columns:1fr 1fr;align-items:start}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:18px;font-weight:700;align-items:center}
+.legend span::before{content:"";display:inline-block;width:18px;height:18px;margin-right:8px;vertical-align:-3px;border:3px solid var(--ink);background:var(--c)}
+.tb{border-collapse:collapse;width:100%}
+.tb th,.tb td{border:4px solid var(--ink);padding:5px 10px;font-size:18px;line-height:1.4;text-align:left;vertical-align:top}
+.tb th{background:var(--ink);color:#fff}
+.sev-m{background:var(--red);color:#fff;font-weight:900;text-align:center}
+.sev-l{background:var(--yel);font-weight:900;text-align:center}
+.ok{background:#fff}.no{background:#ffe3df}
+.del{color:var(--red);text-decoration:line-through;text-decoration-thickness:3px}
+.new{background:var(--yel);font-weight:900;padding:0 3px}
+.shot{position:relative;border:6px solid var(--ink);background:#262626;overflow:hidden;flex:none}
+.shot iframe{position:absolute;left:0;top:0;width:1280px;height:720px;border:0;transform-origin:0 0;pointer-events:none}
+.cap{font-size:18px;font-weight:900;margin-top:6px}
+svg.art{display:block}
+#brandline{display:none}
+
+/* ---------- chrome ---------- */
+#bar{position:absolute;left:0;top:0;height:8px;background:var(--red);width:0;z-index:21;transition:width .25s;border-right:3px solid var(--ink)}
+#pg{position:absolute;right:24px;bottom:16px;z-index:20;font-size:20px;font-weight:900;background:#fff;border:4px solid var(--ink);padding:0 12px}
+#help{position:fixed;left:12px;bottom:6px;font-size:12px;color:#aaa;z-index:5}
+#notes{position:absolute;left:0;right:0;bottom:0;max-height:36%;overflow:auto;z-index:30;display:none;background:#111;color:#fff;
+  border-top:8px solid var(--yel);padding:12px 28px 14px;font-size:20px;line-height:1.6}
+#notes b{color:var(--yel)}
+body.show-notes #notes{display:block}
+
+/* ---------- entrance ---------- */
+.slide.pop .c,.slide.pop .shot,.slide.pop svg.art,.slide.pop .tb tr,.slide.pop .lead{animation:pop .45s cubic-bezier(.2,1.3,.4,1) both}
+.slide.pop .c:nth-child(2){animation-delay:.07s}.slide.pop .c:nth-child(3){animation-delay:.14s}
+.slide.pop .c:nth-child(4){animation-delay:.21s}.slide.pop .c:nth-child(5){animation-delay:.28s}.slide.pop .c:nth-child(6){animation-delay:.35s}
+@keyframes pop{0%{transform:scale(.92) translateY(8px);opacity:0}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .slide.flip-out,.slide.flip-in{animation:none}
+  .slide.pop .c,.slide.pop .shot,.slide.pop svg.art,.slide.pop .tb tr,.slide.pop .lead{animation:none}
+}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{overflow:visible;height:auto;background:#fff}
+  #viewport{position:static;display:block}
+  #stage{transform:none!important;width:auto;height:auto;overflow:visible;perspective:none}
+  .slide{position:relative;display:flex!important;width:1280px;height:720px;page-break-after:always;break-after:page;
+    animation:none!important;transform:none!important;box-shadow:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #bar,#help,#pg{display:none!important}
+  .slide .c,.slide .shot,.slide svg.art,.slide .tb tr,.slide .lead{animation:none!important}
+}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+<div id="bar"></div>
+
+<!-- 1 封面 -->
+<section class="slide" data-w="330" data-h="318" data-bc="r" data-cells="y,b:FLOW">
+  <header><small>紅焰教學 · 實戰分享</small><h1>多 AI 協作：<br>分工、互審，與<br>一個真實案例</h1></header>
+  <div class="body">
+    <div class="mg" style="grid-template-columns:1fr 1fr 1fr">
+      <div class="c b"><h3>Claude</h3><p>規劃・實作・統籌</p></div>
+      <div class="c r"><h3>Codex</h3><p>獨立審查・只讀不改</p></div>
+      <div class="c y"><h3>Antigravity</h3><p>UI 驗收（選用）</p></div>
+    </div>
+    <p class="lead">用真實的「媒體識讀簡報」，重現從計畫、實作、三輪審查到定稿的完整改動。</p>
+  </div>
+</section>
+
+<!-- 2 為什麼 -->
+<section class="slide" data-w="236" data-h="124" data-bc="b" data-cells="y:WHY,w">
+  <header><small>WHY</small><h2>為什麼要讓不同的 AI 互相監督？</h2></header>
+  <div class="body">
+    <div class="row2" style="grid-template-columns:560px 1fr;gap:20px">
+      <svg class="art" viewBox="0 0 560 300" width="560" height="300" aria-hidden="true">
+        <g stroke="#111" stroke-width="6">
+          <rect x="6" y="6" width="262" height="212" fill="#fff"/><rect x="288" y="6" width="262" height="212" fill="#fff"/>
+          <rect x="36" y="36" width="120" height="120" fill="#0B4EA2" fill-opacity=".55"/><rect x="51" y="48" width="120" height="120" fill="#0B4EA2" fill-opacity=".55"/>
+          <rect x="308" y="36" width="120" height="120" fill="#0B4EA2" fill-opacity=".55"/><rect x="398" y="66" width="120" height="120" fill="#D62718" fill-opacity=".55"/>
+        </g>
+        <g stroke="#111" stroke-width="3">
+          <circle cx="86" cy="101" r="9" fill="#fff"/><circle cx="126" cy="151" r="9" fill="#fff"/><circle cx="156" cy="111" r="9" fill="#fff"/><circle cx="176" cy="176" r="9" fill="#fff"/>
+          <circle cx="221" cy="71" r="9" fill="#111"/><circle cx="231" cy="161" r="9" fill="#111"/><circle cx="71" cy="206" r="9" fill="#111"/><circle cx="196" cy="201" r="9" fill="#111"/><circle cx="241" cy="131" r="9" fill="#111"/>
+          <circle cx="368" cy="101" r="9" fill="#fff"/><circle cx="408" cy="151" r="9" fill="#fff"/><circle cx="438" cy="111" r="9" fill="#fff"/><circle cx="458" cy="176" r="9" fill="#fff"/><circle cx="503" cy="146" r="9" fill="#fff"/><circle cx="513" cy="116" r="9" fill="#fff"/>
+          <circle cx="503" cy="61" r="9" fill="#111"/><circle cx="343" cy="201" r="9" fill="#111"/><circle cx="478" cy="204" r="9" fill="#111"/>
+        </g>
+        <text x="137" y="252" text-anchor="middle" font-size="24" font-weight="900">同一家族互審</text>
+        <text x="137" y="282" text-anchor="middle" font-size="19">視野高度重疊，漏掉 5 個</text>
+        <text x="419" y="252" text-anchor="middle" font-size="24" font-weight="900">跨家族互審</text>
+        <text x="419" y="282" text-anchor="middle" font-size="19">視野互補，漏掉 3 個</text>
+      </svg>
+      <div class="mg" style="grid-template-columns:1fr">
+        <div class="c"><h3>① 自己審自己</h3><p>盲點重疊，容易一起漏掉。</p></div>
+        <div class="c y"><h3>② 不同家族互審</h3><p>看不到的地方不同，才抓得到彼此的錯。</p></div>
+        <div class="c"><h3>③ 但審查有成本</h3><p>只在值得的地方做：高風險，或你要求時。</p></div>
+      </div>
+    </div>
+    <div class="legend" style="font-size:16px"><span style="--c:#111">黑點＝漏網的錯</span><span style="--c:#fff">白點＝被抓到的錯</span><span style="--c:#fff;font-weight:400">（示意圖，非實測）</span></div>
+  </div>
+</section>
+
+<!-- 3 角色 -->
+<section class="slide rr" data-w="206" data-h="124" data-bc="y" data-cells="r,w:ROLES,b">
+  <header><small>ROLES</small><h2>四個角色，各管一段</h2></header>
+  <div class="body">
+    <div class="mg" style="grid-template-columns:repeat(4,1fr);flex:1">
+      <div class="c b"><svg class="art" viewBox="0 0 90 90" width="84" height="84" aria-hidden="true"><g stroke="#fff" stroke-width="5" fill="none"><rect x="10" y="58" width="70" height="22"/><rect x="22" y="34" width="46" height="22"/><rect x="34" y="10" width="22" height="22" fill="#FFD200" stroke="#111"/></g></svg><h3>Claude</h3><ul><li>規劃與統籌</li><li>寫程式與內容</li><li>依審查結果修正</li></ul></div>
+      <div class="c r"><svg class="art" viewBox="0 0 90 90" width="84" height="84" aria-hidden="true"><g stroke="#fff" stroke-width="5" fill="none"><rect x="10" y="10" width="46" height="46"/><path d="M50 50L80 80" stroke-width="12"/></g><rect x="22" y="22" width="22" height="22" fill="#FFD200" stroke="#111" stroke-width="4"/></svg><h3>Codex</h3><ul><li>獨立審查，只讀不改</li><li>只找「會出錯」的問題</li><li>卡關時給第二意見</li></ul></div>
+      <div class="c y"><svg class="art" viewBox="0 0 90 90" width="84" height="84" aria-hidden="true"><g stroke="#111" stroke-width="5"><rect x="8" y="14" width="74" height="62" fill="#fff"/><rect x="8" y="14" width="74" height="16" fill="#D62718"/><rect x="20" y="42" width="24" height="22" fill="#0B4EA2"/></g></svg><h3>Antigravity</h3><ul><li>UI／瀏覽器驗收</li><li>實際跑流程、截圖</li><li>選用；本案例未使用</li></ul></div>
+      <div class="c k"><svg class="art" viewBox="0 0 90 90" width="84" height="84" aria-hidden="true"><g stroke="#fff" stroke-width="5" fill="none"><rect x="30" y="8" width="30" height="30"/><rect x="14" y="48" width="62" height="34"/></g></svg><h3>你</h3><ul><li>決定要不要審</li><li>決定審幾輪</li><li>最後把關</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 原則 -->
+<section class="slide" data-w="300" data-h="126" data-bc="r" data-cells="w,b:PRINCIPLES">
+  <header><small>PRINCIPLES</small><h2>三個原則</h2></header>
+  <div class="body">
+    <div class="mg" style="grid-template-columns:1fr;flex:1">
+      <div class="c" style="display:flex;gap:18px;align-items:center"><span class="big" style="color:var(--red)">1</span><div><h3>跨模型家族才有監督價值</h3><p>同一個模型審自己，盲點會重疊；不同家族互審，才抓得到彼此的錯。</p></div></div>
+      <div class="c y" style="display:flex;gap:18px;align-items:center"><span class="big">2</span><div><h3>分工要有主次</h3><p>一個規劃與實作，一個審查，一個驗收；不要三個都寫程式而互相覆蓋。</p></div></div>
+      <div class="c b" style="display:flex;gap:18px;align-items:center"><span class="big">3</span><div><h3>用檔案與 git 交接</h3><p>PLAN.md、REVIEW.md、分支與 commit，每一步都可追溯；不靠貼對話。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 流程 -->
+<section class="slide rr" data-w="196" data-h="116" data-bc="b" data-cells="y,w:PIPELINE">
+  <header><small>PIPELINE</small><h2>六步流程：誰在什麼時候做什麼</h2></header>
+  <div class="body" style="gap:12px">
+    <div class="mg" style="grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;flex:1">
+      <div class="c b"><span class="tag">1 · Claude</span><h3>規劃</h3><p>寫 PLAN.md：目標、風險、驗收標準</p></div>
+      <div class="c r"><span class="tag">2 · Codex</span><h3>計畫審查</h3><p>高風險才做：挑戰假設與漏洞</p></div>
+      <div class="c b"><span class="tag">3 · Claude</span><h3>實作</h3><p>在獨立分支進行，並自行檢查</p></div>
+      <div class="c r"><span class="tag">4 · Codex</span><h3>程式審查</h3><p>只讀不改，結果寫入 REVIEW.md</p></div>
+      <div class="c b"><span class="tag">5 · Claude</span><h3>修正</h3><p>逐項驗證，只修有證據的問題</p></div>
+      <div class="c y"><span class="tag">6 · Antigravity</span><h3>UI 驗收</h3><p>選用：實際跑流程並截圖</p></div>
+    </div>
+    <div class="legend"><span style="--c:#0B4EA2">Claude</span><span style="--c:#D62718">Codex</span><span style="--c:#FFD200">Antigravity</span><span style="--c:#fff">你可在任何節點決定是否進行</span></div>
+  </div>
+</section>
+
+<!-- 6 規則 -->
+<section class="slide" data-w="262" data-h="130" data-bc="y" data-cells="b,w,r:RULES">
+  <header><small>GUARDRAILS</small><h2>六條規則，防止失控</h2></header>
+  <div class="body">
+    <div class="mg" style="grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);flex:1">
+      <div class="c"><h3>互審最多 2 輪</h3><p>之後交給你決定，不無限迴圈。</p></div>
+      <div class="c r"><h3>審查者只讀不改</h3><p>Codex 只輸出問題清單。</p></div>
+      <div class="c y"><h3>只報會出錯的問題</h3><p>附位置與依據，不提純風格意見。</p></div>
+      <div class="c"><h3>平行作業要隔離</h3><p>用分支或 worktree，不同時寫同一目錄。</p></div>
+      <div class="c b"><h3>高風險才跨模型審</h3><p>認證、金流、資料遷移、刪除、公開 API。</p></div>
+      <div class="c k"><h3>你說了才審</h3><p>審查閘門預設關閉，不自動觸發。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 設定 -->
+<section class="slide rr" data-w="226" data-h="124" data-bc="r" data-cells="w,y:SETUP">
+  <header><small>SETUP</small><h2>先把規則寫成檔案</h2></header>
+  <div class="body">
+    <div class="row2" style="grid-template-columns:1.15fr 1fr;gap:18px">
+      <div class="mg" style="grid-template-columns:1fr"><div class="c mono">CLAUDE.md             ← 流程與規則
+docs/
+  PLAN.template.md    ← 計畫模板
+  REVIEW.md           ← 審查紀錄模板
+  PLAN.md             ← 本案例的計畫
+deck/
+  media-literacy.html ← 本案例成品</div></div>
+      <div class="mg" style="grid-template-columns:1fr">
+        <div class="c b"><h3>Codex 就緒檢查</h3><p>codex-cli 0.171.0 已安裝；ChatGPT 帳號已登入。</p></div>
+        <div class="c"><h3>審查閘門：關閉</h3><p>使用者指示：要審的時候再說。已寫進 CLAUDE.md。</p></div>
+        <div class="c y"><h3>第一次 commit</h3><p>56ef471（master），只含流程設定。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 案例 -->
+<section class="slide" data-w="318" data-h="128" data-bc="b" data-cells="r,w:CASE STUDY,y">
+  <header><small>CASE STUDY</small><h2>真實案例：媒體識讀研習簡報</h2></header>
+  <div class="body">
+    <p class="lead">任務：做一份給教師與一般成人的 HTML 研習簡報，最後由 Codex 審查，並把過程完整保存。</p>
+    <div class="mg" style="grid-template-columns:repeat(4,1fr)">
+      <div class="c"><span class="big">22</span><p>頁簡報</p></div>
+      <div class="c y"><span class="big">6</span><p>題隨堂小考</p></div>
+      <div class="c b"><span class="big">7</span><p>次 commit（功能分支）</p></div>
+      <div class="c r"><span class="big">3</span><p>輪 Codex 審查</p></div>
+    </div>
+    <p style="font-size:20px">從深色 v1 到淡色普普風、3D 翻頁、內嵌插圖的定稿；以下逐步重現。</p>
+  </div>
+</section>
+
+<!-- 9 時間軸 -->
+<section class="slide rr" data-w="190" data-h="116" data-bc="y" data-cells="b,w:TIMELINE">
+  <header><small>TIMELINE</small><h2>八個 commit，一條時間軸</h2></header>
+  <div class="body" style="gap:4px;padding-top:12px">
+    <svg class="art" viewBox="0 0 984 372" width="100%" aria-hidden="true">
+      <line x1="20" y1="170" x2="964" y2="170" stroke="#111" stroke-width="8"/>
+      <g stroke="#111" stroke-width="4">
+        <line x1="100" y1="148" x2="100" y2="118"/><line x1="324" y1="148" x2="324" y2="118"/><line x1="548" y1="148" x2="548" y2="118"/><line x1="772" y1="148" x2="772" y2="118"/>
+        <line x1="212" y1="192" x2="212" y2="222"/><line x1="436" y1="192" x2="436" y2="222"/><line x1="660" y1="192" x2="660" y2="222"/><line x1="884" y1="192" x2="884" y2="222"/>
+      </g>
+      <g stroke="#111" stroke-width="5">
+        <rect x="78" y="148" width="44" height="44" fill="#0B4EA2"/><rect x="190" y="148" width="44" height="44" fill="#0B4EA2"/>
+        <rect x="302" y="148" width="44" height="44" fill="#D62718"/><rect x="414" y="148" width="44" height="44" fill="#FFD200"/>
+        <rect x="526" y="148" width="44" height="44" fill="#D62718"/><rect x="638" y="148" width="44" height="44" fill="#FFD200"/>
+        <rect x="750" y="148" width="44" height="44" fill="#FFD200"/><rect x="862" y="148" width="44" height="44" fill="#D62718"/>
+      </g>
+      <g font-size="16" text-anchor="middle">
+        <g font-weight="900" font-family="Consolas,monospace" font-size="18">
+          <text x="100" y="108">56ef471</text><text x="324" y="108">5cadeca</text><text x="548" y="108">f527e8c</text><text x="772" y="108">0078d72</text>
+          <text x="212" y="244">c534088</text><text x="436" y="244">8b3a06b</text><text x="660" y="244">902c3ce</text><text x="884" y="244">f7f973d</text>
+        </g>
+        <text x="100" y="66">流程設定</text><text x="100" y="86">（master）</text>
+        <text x="324" y="66">第 1 輪審查</text><text x="324" y="86">修正 4 項</text>
+        <text x="548" y="66">第 2 輪審查</text><text x="548" y="86">修正 Q1、Q2、定義</text>
+        <text x="772" y="66">頁碼留白</text><text x="772" y="86">圖片位置變化</text>
+        <text x="212" y="266">v1 簡報 15 頁</text><text x="212" y="288">＋ PLAN.md</text>
+        <text x="436" y="266">v2 淡色普普風</text><text x="436" y="288">＋小考＋連結</text>
+        <text x="660" y="266">加入 SVG 插圖</text>
+        <text x="884" y="266">第 3 輪審查</text><text x="884" y="288">修正 2 項</text>
+      </g>
+      <g stroke="#111" stroke-width="3" font-size="17" font-weight="700">
+        <rect x="20" y="326" width="20" height="20" fill="#0B4EA2"/><text x="48" y="343" stroke="none">Claude 實作</text>
+        <rect x="190" y="326" width="20" height="20" fill="#D62718"/><text x="218" y="343" stroke="none">依 Codex 審查修正</text>
+        <rect x="420" y="326" width="20" height="20" fill="#FFD200"/><text x="448" y="343" stroke="none">依你的回饋調整</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<!-- 10 步驟1 計畫 -->
+<section class="slide" data-w="274" data-h="126" data-bc="b" data-cells="w:STEP 1,y,r">
+  <header><small>STEP 1 · PLAN</small><h2>先寫計畫，再動手</h2></header>
+  <div class="body">
+    <div class="row2" style="grid-template-columns:1.2fr 1fr;gap:18px">
+      <div class="mg" style="grid-template-columns:1fr"><div class="c mono" style="font-size:18px">docs/PLAN.md
+────────────────────────────
+目標  單一 HTML、約 90～120 分鐘
+      離線可開、鍵盤翻頁
+風險  低（純靜態內容）
+驗收標準（節錄）
+ [ ] 離線可開，翻頁不越界
+ [ ] 無未經查證的統計或網址
+ [ ] Codex 審查完成並記錄
+      於 docs/REVIEW.md</div></div>
+      <div class="mg" style="grid-template-columns:1fr">
+        <div class="c y"><h3>驗收標準先寫好</h3><p>審查才有依據：「是否達標」而非「我覺得」。</p></div>
+        <div class="c"><h3>風險等級決定審查</h3><p>低風險可省略計畫審查，直接進入實作。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 步驟2 v1 -->
+<section class="slide rr" data-w="214" data-h="124" data-bc="r" data-cells="b:STEP 2,w">
+  <header><small>STEP 2 · BUILD</small><h2>實作 v1，並先自己檢查</h2></header>
+  <div class="body">
+    <div class="row2" style="grid-template-columns:auto 1fr;gap:26px">
+      <div><div class="shot" style="width:520px;height:292px"><iframe data-src="examples/media-literacy-v1.html#8" title="v1 簡報第 8 頁縮圖" tabindex="-1"></iframe></div><p class="cap">v1：深色、15 頁（保存於 examples/）</p></div>
+      <div class="mg" style="grid-template-columns:1fr">
+        <div class="c b"><h3>在獨立分支完成</h3><p>feat/media-literacy-deck，commit c534088。</p></div>
+        <div class="c"><h3>自查在前</h3><p>程式逐頁檢查溢出與重疊，通過才交審。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 第1輪審查 -->
+<section class="slide" data-w="240" data-h="122" data-bc="r" data-cells="y:ROUND 1,w">
+  <header><small>STEP 4 · CODEX REVIEW · 第 1 輪</small><h2>Codex 找到 4 項，全部成立</h2></header>
+  <div class="body" style="gap:12px">
+    <table class="tb">
+      <tr><th style="width:84px">嚴重度</th><th>問題</th><th style="width:300px">處理</th></tr>
+      <tr><td class="sev-m">中</td><td>課堂活動缺「意圖無法判斷」選項，逼學員猜動機</td><td>加入選項，並提醒照實報告</td></tr>
+      <tr><td class="sev-l">低</td><td>列印時頁碼重複</td><td>列印時隱藏頁碼</td></tr>
+      <tr><td class="sev-l">低</td><td>「找最早出現的版本」過度肯定</td><td>改為「較早出現」，註明不保證最早</td></tr>
+      <tr><td class="sev-l">低</td><td>審查紀錄仍是空模板</td><td>寫入 docs/REVIEW.md</td></tr>
+    </table>
+    <p style="font-size:20px"><b>審查者只讀不改</b>，修正由 Claude 做，commit 5cadeca。</p>
+  </div>
+</section>
+
+<!-- 13 v2 重製 -->
+<section class="slide rr" data-w="250" data-h="118" data-bc="y" data-cells="r,w:REDESIGN">
+  <header><small>YOUR FEEDBACK · v2</small><h2>你的回饋：重新設計</h2></header>
+  <div class="body" style="gap:10px">
+    <div style="display:flex;gap:22px;align-items:flex-start">
+      <div><div class="shot" style="width:440px;height:247px"><iframe data-src="examples/media-literacy-v1.html#8" title="v1 第 8 頁縮圖" tabindex="-1"></iframe></div><p class="cap">之前：深色</p></div>
+      <div><div class="shot" style="width:440px;height:247px"><iframe data-src="media-literacy.html#8" title="v2 第 8 頁縮圖" tabindex="-1"></iframe></div><p class="cap">之後：淡色普普風</p></div>
+    </div>
+    <div class="mg" style="grid-template-columns:repeat(5,1fr)">
+      <div class="c y"><h3>淡色背景</h3><p>普普藝術風</p></div>
+      <div class="c r"><h3>紅焰教學</h3><p>每頁都標註</p></div>
+      <div class="c"><h3>3D 翻頁</h3><p>翻頁特效</p></div>
+      <div class="c b"><h3>6 題小考</h3><p>要求重新審查</p></div>
+      <div class="c"><h3>驗證連結</h3><p>先驗證才放</p></div>
+    </div>
+    <p style="font-size:19px"><b>commit 8b3a06b</b>：這一步由你的回饋推動，不是 Codex 的意見。</p>
+  </div>
+</section>
+
+<!-- 14 連結驗證 -->
+<section class="slide" data-w="290" data-h="118" data-bc="b" data-cells="y:VERIFY,w,r">
+  <header><small>VERIFY BEFORE YOU LINK</small><h2>連結要先驗證，再放進簡報</h2></header>
+  <div class="body" style="gap:10px">
+    <table class="tb">
+      <tr><th>來源</th><th>驗證結果</th><th style="width:210px">處理</th></tr>
+      <tr class="ok"><td>SIFT（hapgood.us）</td><td>HTTP 200，頁面標題相符</td><td>放連結</td></tr>
+      <tr class="ok"><td>台灣事實查核中心</td><td>HTTP 200，頁面標題相符</td><td>放連結</td></tr>
+      <tr class="ok"><td>MyGoPen</td><td>HTTP 200，瀏覽器開啟正常</td><td>放連結</td></tr>
+      <tr class="ok"><td>Cofacts</td><td>curl 回 403；瀏覽器開啟正常</td><td>放連結</td></tr>
+      <tr class="ok"><td>Civic Online Reasoning</td><td>HTTP 200，標題「Home | COR」</td><td>放連結</td></tr>
+      <tr class="ok"><td>Council of Europe 報告</td><td>curl 403；瀏覽器回應為 PDF 下載，內容未確認</td><td>標「PDF」，請你核對</td></tr>
+      <tr class="no"><td>Center for Media Literacy</td><td>憑證過期，瀏覽器拒絕載入</td><td><b>不放連結</b>，註明原因</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- 15 第2輪 考題 -->
+<section class="slide rr" data-w="206" data-h="122" data-bc="r" data-cells="y:ROUND 2,w,b">
+  <header><small>CODEX REVIEW · 第 2 輪（重點：考題）</small><h2>6 題裡，有 2 題題幹有歧義</h2></header>
+  <div class="body" style="gap:12px">
+    <div class="mg" style="grid-template-columns:1fr 1fr;flex:1">
+      <div class="c"><span class="tag">Q1 · 之前</span><p>阿姨看到一則「明天停水」的通知，<span class="del">不知道它是去年的舊消息，就轉到家族群組</span>。</p></div>
+      <div class="c"><span class="tag">Q1 · 之後</span><p>……<span class="new">不知道那是去年的舊消息（實際上明天並不會停水），出於好意轉到家族群組</span>。</p></div>
+      <div class="c"><span class="tag">Q2 · 之前</span><p>偽造「政府公告」並大量散布，<span class="del">想誤導民眾</span>。</p></div>
+      <div class="c"><span class="tag">Q2 · 之後</span><p>偽造「政府公告」並大量散布，<span class="new">想誤導民眾、製造恐慌</span>。</p></div>
+    </div>
+    <p style="font-size:19px;line-height:1.5"><b>原因：</b>題幹沒交代有無傷害意圖，單看文字，答案不夠唯一。　Q3～Q6 判定沒問題。</p>
+  </div>
+</section>
+
+<!-- 16 定義 -->
+<section class="slide" data-w="236" data-h="124" data-bc="b" data-cells="r,w:DEFINITION">
+  <header><small>CODEX FOUND · 作者容易忽略的地方</small><h2>定義漏了關鍵：傷害意圖</h2></header>
+  <div class="body">
+    <div class="row2" style="grid-template-columns:1fr auto;gap:22px">
+      <div class="mg" style="grid-template-columns:1fr">
+        <div class="c"><h3>錯誤資訊</h3><p><span class="del">不是故意</span> → <span class="new">不知情、也沒有傷害意圖</span></p></div>
+        <div class="c"><h3>假訊息</h3><p>刻意製造或散布，<span class="del">以誤導</span> → <span class="new">意圖造成傷害（含誤導大眾）</span></p></div>
+        <div class="c"><h3>提示列</h3><p>「有沒有意圖」 → <span class="new">「有沒有傷害意圖」</span></p></div>
+      </div>
+      <div><div class="shot" style="width:440px;height:247px"><iframe data-src="media-literacy.html#4" title="簡報第 4 頁縮圖" tabindex="-1"></iframe></div><p class="cap">修正後的第 4 頁</p></div>
+    </div>
+    <p style="font-size:19px">commit f527e8c。我自己以為「刻意誤導」已經夠清楚，是跨模型審查才指出缺漏。</p>
+  </div>
+</section>
+
+<!-- 17 插圖與回饋 -->
+<section class="slide rr" data-w="256" data-h="120" data-bc="y" data-cells="b:YOUR FEEDBACK,w,r">
+  <header><small>YOUR FEEDBACK · v2.1</small><h2>你說：加圖，位置別固定</h2></header>
+  <div class="body" style="gap:12px">
+    <div style="display:flex;gap:16px;align-items:flex-start">
+      <div><div class="shot" style="width:290px;height:163px"><iframe data-src="media-literacy.html#3" title="簡報第 3 頁縮圖" tabindex="-1"></iframe></div><p class="cap">圖在右中</p></div>
+      <div><div class="shot" style="width:290px;height:163px"><iframe data-src="media-literacy.html#5" title="簡報第 5 頁縮圖" tabindex="-1"></iframe></div><p class="cap">圖在左側</p></div>
+      <div><div class="shot" style="width:290px;height:163px"><iframe data-src="media-literacy.html#9" title="簡報第 9 頁縮圖" tabindex="-1"></iframe></div><p class="cap">圖在右上</p></div>
+    </div>
+    <div class="mg" style="grid-template-columns:1fr 1fr 1fr">
+      <div class="c"><h3>加插圖</h3><p>約 20 個自製 SVG，離線可用。</p></div>
+      <div class="c y"><h3>頁碼別靠內容</h3><p>距離須 ≥ 40px。</p></div>
+      <div class="c"><h3>位置要變化</h3><p>左右、高低與傾斜輪替。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 18 自查 bug -->
+<section class="slide" data-w="300" data-h="122" data-bc="r" data-cells="w:SELF-CHECK,b">
+  <header><small>CLAUDE FOUND · 用量測，不靠肉眼</small><h2>自己量測，抓到 5 個版面 bug</h2></header>
+  <div class="body">
+    <div class="row2" style="grid-template-columns:1fr 330px;gap:22px">
+      <div class="mg" style="grid-template-columns:1fr">
+        <div class="c" style="padding:15px 16px"><p style="font-size:22px"><b>1</b>　小考解析框被切掉，蓋住頁碼</p></div>
+        <div class="c" style="padding:15px 16px"><p style="font-size:22px"><b>2</b>　STOP 圖壓到選項 A（第 15 頁）</p></div>
+        <div class="c" style="padding:15px 16px"><p style="font-size:22px"><b>3</b>　封面、結語裝飾圖貼住頁碼（距離 0）</p></div>
+        <div class="c" style="padding:15px 16px"><p style="font-size:22px"><b>4</b>　活動頁的圖碰到底部提示框</p></div>
+        <div class="c" style="padding:15px 16px"><p style="font-size:22px"><b>5</b>　工具頁內容被擠，離頁碼僅 23px</p></div>
+      </div>
+      <svg class="art" viewBox="0 0 330 330" width="330" height="330" aria-hidden="true">
+        <g stroke="#111" stroke-width="6"><rect x="10" y="10" width="310" height="310" fill="#fff"/>
+          <rect x="30" y="40" width="190" height="60" fill="#0B4EA2"/>
+          <rect x="190" y="230" width="100" height="40" fill="#fff"/>
+          <rect x="30" y="130" width="60" height="60" fill="#FFD200"/></g>
+        <text x="240" y="258" text-anchor="middle" font-size="22" font-weight="900">3 / 22</text>
+        <g stroke="#D62718" stroke-width="5"><line x1="150" y1="100" x2="150" y2="230"/><line x1="130" y1="100" x2="170" y2="100"/><line x1="130" y1="230" x2="170" y2="230"/></g>
+        <text x="164" y="172" font-size="22" font-weight="900" fill="#D62718">≥ 40px</text>
+        <text x="165" y="305" text-anchor="middle" font-size="16">頁碼與任何內容的最小距離（示意）</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 19 第3輪 -->
+<section class="slide rr" data-w="208" data-h="124" data-bc="r" data-cells="y:ROUND 3,w">
+  <header><small>CODEX REVIEW · 第 3 輪（你要求的額外一輪）</small><h2>考題全數通過，再找出 2 項</h2></header>
+  <div class="body">
+    <div class="mg" style="grid-template-columns:repeat(6,1fr)">
+      <div class="c b" style="text-align:center"><b>Q1</b><br>A ✔</div><div class="c b" style="text-align:center"><b>Q2</b><br>B ✔</div><div class="c b" style="text-align:center"><b>Q3</b><br>C ✔</div>
+      <div class="c b" style="text-align:center"><b>Q4</b><br>B ✔</div><div class="c b" style="text-align:center"><b>Q5</b><br>A ✔</div><div class="c b" style="text-align:center"><b>Q6</b><br>D ✔</div>
+    </div>
+    <table class="tb">
+      <tr><td class="sev-m" style="width:84px">中</td><td>惡意揭露卡寫「內容<b>可能</b>是真的」，也涵蓋假內容，會與假訊息混淆</td><td style="width:230px">改為「內容<b>是真的</b>」</td></tr>
+      <tr><td class="sev-l">低</td><td>卡片圖示缺 aria-hidden，螢幕閱讀器可能念出「?」「STOP」</td><td>25 個圖示全加上</td></tr>
+    </table>
+    <p style="font-size:19px;line-height:1.5">commit f7f973d。注意：這輪 Codex 無法使用瀏覽器，<b>版面、翻頁、列印、連結都沒檢查</b>。</p>
+  </div>
+</section>
+
+<!-- 20 計分板 -->
+<section class="slide" data-w="226" data-h="120" data-bc="y" data-cells="b,w:SCOREBOARD,r">
+  <header><small>SCOREBOARD</small><h2>三輪審查，10 項發現</h2></header>
+  <div class="body">
+    <div class="row2" style="grid-template-columns:520px 1fr;gap:20px">
+      <svg class="art" viewBox="0 0 520 330" width="520" height="330" aria-hidden="true">
+        <g stroke="#111" stroke-width="5">
+          <rect x="40" y="208" width="56" height="56" fill="#D62718"/><rect x="40" y="146" width="56" height="56" fill="#FFD200"/><rect x="40" y="84" width="56" height="56" fill="#FFD200"/><rect x="40" y="22" width="56" height="56" fill="#FFD200"/>
+          <rect x="200" y="208" width="56" height="56" fill="#D62718"/><rect x="200" y="146" width="56" height="56" fill="#D62718"/><rect x="200" y="84" width="56" height="56" fill="#D62718"/><rect x="200" y="22" width="56" height="56" fill="#FFD200"/>
+          <rect x="360" y="208" width="56" height="56" fill="#D62718"/><rect x="360" y="146" width="56" height="56" fill="#FFD200"/>
+        </g>
+        <line x1="10" y1="276" x2="510" y2="276" stroke="#111" stroke-width="8"/>
+        <g text-anchor="middle" font-size="22" font-weight="900"><text x="68" y="308">第 1 輪</text><text x="228" y="308">第 2 輪</text><text x="388" y="308">第 3 輪</text></g>
+        <g font-size="19" font-weight="700" stroke="none"><rect x="450" y="22" width="22" height="22" fill="#D62718" stroke="#111" stroke-width="3"/><text x="428" y="62" >中</text><rect x="450" y="84" width="22" height="22" fill="#FFD200" stroke="#111" stroke-width="3"/><text x="428" y="124">低</text></g>
+      </svg>
+      <div class="mg" style="grid-template-columns:1fr 1fr">
+        <div class="c"><span class="big">10</span><p>項審查發現</p></div>
+        <div class="c r"><span class="big">5</span><p>中　</p></div>
+        <div class="c y"><span class="big">5</span><p>低</p></div>
+        <div class="c b"><span class="big">10</span><p>項皆成立並修正</p></div>
+        <div class="c k" style="grid-column:1 / span 2"><p>另有 <b>5 個版面 bug</b> 是我自己量測抓到的</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 21 各自抓什麼 -->
+<section class="slide rr" data-w="238" data-h="124" data-bc="b" data-cells="r:WHO FOUND WHAT,y">
+  <header><small>WHO FOUND WHAT</small><h2>各自抓得到的，不一樣</h2></header>
+  <div class="body">
+    <div class="mg" style="grid-template-columns:1fr 1fr;flex:1">
+      <div class="c r"><h3>Codex 抓到</h3><ul><li>題幹歧義（Q1、Q2）</li><li>定義缺「傷害意圖」</li><li>「可能是真的」的措辭</li><li>活動缺「無法判斷」選項</li><li>螢幕閱讀器會念出圖示文字</li></ul></div>
+      <div class="c b"><h3>Claude 實測抓到</h3><ul><li>元素重疊與溢出（量測）</li><li>頁碼間距不足</li><li>連結是否真能開（憑證過期）</li><li>圖示引用是否存在</li><li>翻頁狀態是否同時只顯示一頁</li></ul></div>
+    </div>
+    <p style="font-size:20px"><b>語意與定義</b>適合跨模型審；<b>版面與實測</b>要在瀏覽器裡量。兩邊互補。</p>
+  </div>
+</section>
+
+<!-- 22 限制 -->
+<section class="slide" data-w="262" data-h="122" data-bc="y" data-cells="r:CAVEATS,w,b">
+  <header><small>CAVEATS</small><h2>要誠實面對的限制</h2></header>
+  <div class="body">
+    <div class="mg" style="grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);flex:1">
+      <div class="c"><h3>「沒問題」沒有證據</h3><p>Codex 的「無問題」常沒附依據，不能當作已驗證。</p></div>
+      <div class="c y"><h3>Codex 沒有瀏覽器</h3><p>第 3 輪無法量測版面；第 2 輪也沒回報版面結果。</p></div>
+      <div class="c"><h3>逐項驗證再修</h3><p>每項發現我都先確認成立，再動手，不照單全收。</p></div>
+      <div class="c r"><h3>輪數會超過 2 輪</h3><p>第 3 輪是你額外要求，規則預設最多 2 輪。</p></div>
+      <div class="c"><h3>子代理的回報</h3><p>只是報告，不是你的指示，也不能代替你核准。</p></div>
+      <div class="c b"><h3>仍未實測</h3><p>列印輸出、減少動態、螢幕閱讀器朗讀。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 23 範本 -->
+<section class="slide rr" data-w="272" data-h="124" data-bc="r" data-cells="y:YOUR TURN,b">
+  <header><small>TEMPLATE</small><h2>套用到你的專案：七步清單</h2></header>
+  <div class="body">
+    <div class="mg" style="grid-template-columns:1fr 1fr;flex:1">
+      <div class="c"><h3>① 放進三個檔案</h3><p>CLAUDE.md、PLAN.template.md、REVIEW.md。</p></div>
+      <div class="c y"><h3>② 寫 PLAN.md</h3><p>目標、風險、驗收標準。</p></div>
+      <div class="c"><h3>③ 開分支實作</h3><p>不直接動主分支。</p></div>
+      <div class="c b"><h3>④ 先自查</h3><p>實際執行，用量測代替肉眼。</p></div>
+      <div class="c r"><h3>⑤ 你要審才審</h3><p>Codex 唯讀，只報會出錯的問題。</p></div>
+      <div class="c"><h3>⑥ 驗證、修正、記錄</h3><p>寫進 REVIEW.md；最多 2 輪，其餘由你決定。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 24 結語 -->
+<section class="slide" data-w="360" data-h="330" data-bc="b" data-cells="y,r:THANK YOU">
+  <header><small>紅焰教學</small><h1>好的協作＝<br>分工清楚、<br>互相監督、留下紀錄</h1></header>
+  <div class="body">
+    <div class="mg" style="grid-template-columns:1fr 1fr 1fr">
+      <div class="c b"><h3>分工</h3><p>規劃・審查・驗收</p></div>
+      <div class="c r"><h3>互審</h3><p>跨家族、只讀不改</p></div>
+      <div class="c y"><h3>紀錄</h3><p>檔案與 commit</p></div>
+    </div>
+    <p class="lead">謝謝大家｜紅焰教學</p>
+  </div>
+</section>
+
+<div id="notes"></div>
+<div id="pg"></div>
+</div></div>
+<div id="help">← → 翻頁　N 講者備註　F 全螢幕　Home/End</div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var bar=document.getElementById('bar'), pg=document.getElementById('pg'), notes=document.getElementById('notes');
+  var NOTES=[
+    '開場：先問「你有沒有讓 AI 自己檢查自己的作品？」。今天不講理論，用一個真實案例，重現從計畫到定稿的完整改動。操作提示：方向鍵翻頁、N 顯示講者備註、F 全螢幕。',
+    '左邊是示意圖，不是實測：同一家族互審，視野高度重疊，漏網的錯多；不同家族互審，視野互補，漏網的少。重點不是「哪個模型比較強」，而是「看不到的地方不同」。最後一格提醒：審查有成本，不是每件事都要審。',
+    '先記住顏色語意，後面整份簡報都用同一套：藍＝Claude、紅＝Codex、黃＝Antigravity、黑白＝人。Antigravity 在本案例沒有使用，流程裡只是預留；本案例的 UI 版面是 Claude 用瀏覽器自行量測確認。你（人）決定要不要審、審幾輪。',
+    '三個原則請學員記一個就好：跨家族互審。另外兩個是工程習慣：分工要有主次，避免多個 agent 同時寫同一份檔案；交接用檔案與 git，才能事後追溯「誰在什麼時候改了什麼」。',
+    '六步流程。第 2 步「計畫審查」只在高風險任務才做，本案例風險低，略過。第 6 步 UI 驗收選用。注意：每一步都能由你決定要不要進行，這是人在迴圈裡的設計。',
+    '六條規則都是從實際踩坑整理來的。特別強調兩條：審查者只讀不改，避免兩個 agent 互相覆蓋；審查閘門（stop-time review gate）預設關閉，由你說了才審。「最多 2 輪」是預設，後面會看到本案例因為你要求而多了一輪。',
+    '規則先寫成檔案，agent 每次開工都會讀到。Codex 是透過 plugin 在 Claude Code 內呼叫，檢查結果：codex-cli 0.171.0 已安裝、帳號已登入。第一次 commit 56ef471 只放流程設定，沒有放素材檔。',
+    '案例的數字：22 頁是最終版；6 題小考；功能分支上 7 次 commit（連同 master 上的流程設定共 8 個）；3 輪 Codex 審查。接下來每一頁都對應其中一步，數字都可以在 docs/REVIEW.md 與 git log 對得上。',
+    '時間軸：藍＝Claude 實作、紅＝依 Codex 審查修正、黃＝依你的回饋調整。可以看到實作與審查是交替的，而且有三次是你的回饋推動了變更（v2 重製、加插圖、頁碼與位置）。',
+    '第 1 步：先寫計畫。重點是驗收標準，先把「做到什麼算完成」寫下來，之後審查就有依據。本案例風險等級為低，所以沒有做計畫審查。',
+    '第 2 步：實作 v1，右邊的縮圖是真的 iframe，載入保存下來的 v1 檔案（deck/examples）。交審之前先自查：用程式逐頁檢查文字溢出與元素重疊，通過才請 Codex 審。',
+    '第 1 輪：Codex 找到 4 項（1 中 3 低），全部成立並修正。中度那項很有代表性：活動要學員判斷資訊類型，但意圖常常查不出來，卻沒有「無法判斷」的選項。審查者只讀不改，修正由 Claude 做。',
+    '這是你的第一次大幅回饋：改淡色、每頁標「紅焰教學」、加連結、加翻頁特效、加小考並要求考題重新審查。左右兩張縮圖是同一頁（第 8 頁）的前後對照，都是即時載入的真頁面。',
+    '連結先驗證再放。方法：請求網址並讀頁面標題，或在瀏覽器實際開啟。注意 curl 回 403 不等於壞掉（Cofacts、CoE 都是），所以再用瀏覽器確認。Center for Media Literacy 憑證過期，不放連結、也不繞過憑證檢查，只在簡報註明。CoE 的 PDF 內容我沒能確認，請你核對。',
+    '第 2 輪的重點是考題。6 題中 Q1、Q2 有歧義：題幹沒交代有沒有傷害意圖，答案就不夠唯一。依 Wardle 與 Derakhshan：錯誤資訊＝內容有誤、沒有傷害意圖；假訊息＝內容有誤、刻意造成傷害。Q3 到 Q6 判定沒問題。',
+    '同一輪還發現：第 4 頁的定義也漏了「傷害意圖」。這是作者容易忽略的地方，我自己覺得「刻意誤導」已經夠清楚，是跨模型審查指出缺漏。右邊是修正後的真頁面縮圖。',
+    '第二次回饋：加圖、頁碼別靠內容、圖片位置別固定。三張縮圖分別是圖在右中、左側、右上。頁碼與內容的距離要求 ≥ 40px，不是憑感覺，是用程式量。',
+    '這 5 個版面 bug 都是我自己用量測加截圖抓到的，不是 Codex 抓到的，因為 Codex 當時無法使用瀏覽器。右邊的尺規是示意，說明「頁碼與任何內容的最小距離」這個量測。',
+    '第 3 輪是你額外要求的複查。6 題考題全數通過，再找出 2 項：一項措辭（「可能是真的」會涵蓋假內容）、一項無障礙（圖示被螢幕閱讀器念出）。要特別提醒：這輪 Codex 無法使用瀏覽器，版面、翻頁、列印、連結都沒檢查。',
+    '計分板：第 1 輪 4 項（1 中 3 低）、第 2 輪 4 項（3 中 1 低）、第 3 輪 2 項（1 中 1 低），合計 10 項、5 中 5 低，每項我都先驗證再修。另外 5 個版面 bug 是自己抓的，不計在這 10 項裡。',
+    '左邊是 Codex 擅長的：語意、定義、題目歧義、無障礙。右邊是 Claude 實測才抓得到的：版面、間距、連結能不能開。結論：兩邊互補，不是誰取代誰。',
+    '誠實面對限制：Codex 的「沒問題」常常沒附證據；它沒有瀏覽器，版面沒檢查；每項發現我都先驗證才修；輪數超過預設的 2 輪；子代理的回報不是你的指示；還有列印、減少動態、螢幕閱讀器朗讀沒實測。',
+    '七步清單可以直接套用。最重要的是第 5 步：你要審才審。流程是工具，決定權在你。',
+    '收尾：好的協作＝分工清楚、互相監督、留下紀錄。邀請學員把清單帶回自己的專案，先從「Claude 寫、Codex 審、用 git 交接」開始。'
+  ];
+  var FLAME='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3C35 17 51 23 51 40a19 19 0 0 1-38 0c0-9 6-14 10-21 2 5 5 8 8 8-2-9-1-17 1-24z" fill="#FFD200" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M32 30c2 7 9 10 9 18a9 9 0 0 1-18 0c0-5 3-7 5-11 1 2 2 3 4 3-1-4-1-7 0-10z" fill="#D62718" stroke="#111" stroke-width="3" stroke-linejoin="round"/></svg>';
+
+  /* build rail + main from data-* attributes */
+  slides.forEach(function(s,idx){
+    s.style.setProperty('--W',(s.dataset.w||260)+'px');
+    s.style.setProperty('--H',(s.dataset.h||124)+'px');
+    var main=document.createElement('div');main.className='main';
+    while(s.firstChild)main.appendChild(s.firstChild);
+    var rail=document.createElement('div');rail.className='rail';
+    var bc=document.createElement('i');bc.className='bc '+(s.dataset.bc||'r');bc.innerHTML=FLAME+'<span>紅焰教學</span>';rail.appendChild(bc);
+    (s.dataset.cells||'').split(',').forEach(function(spec){
+      if(!spec)return;var p=spec.split(':');var i=document.createElement('i');i.className='cl '+p[0];
+      if(p[1]){var em=document.createElement('em');em.textContent=p[1];i.appendChild(em);}rail.appendChild(i);
+    });
+    s.appendChild(rail);s.appendChild(main);
+    if(idx%2===1&&false){}
+    s.setAttribute('data-title',(main.querySelector('h1,h2')||{textContent:'簡報'}).textContent.replace(/\s+/g,''));
+    if(/\brr\b/.test(s.className)){/* already set by class */}
+  });
+  /* rail on the right for slides declared with class rr */
+
+  var cur=-1,pending=null,timer=null,FLIP_MS=740;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function fit(){var s=Math.min(window.innerWidth/1280,window.innerHeight/720);stage.style.transform='scale('+s+')';}
+  function clamp(n){return Math.max(0,Math.min(slides.length-1,n));}
+  function loadShots(s){[].forEach.call(s.querySelectorAll('iframe[data-src]'),function(f){if(!f.getAttribute('src')){f.setAttribute('src',f.getAttribute('data-src'));}});}
+  function scaleShots(s){[].forEach.call(s.querySelectorAll('.shot'),function(w){var f=w.querySelector('iframe');if(f){f.style.transform='scale('+(w.clientWidth/1280)+')';}});}
+  function finish(){if(timer){clearTimeout(timer);timer=null;}if(pending){var f=pending;pending=null;f();}}
+  function setChrome(){
+    bar.style.width=((cur+1)/slides.length*100)+'%';
+    pg.textContent=(cur+1)+' / '+slides.length;
+    notes.textContent=NOTES[cur]||'';
+    document.title=slides[cur].getAttribute('data-title')+'｜多 AI 協作｜紅焰教學';
+    slides.forEach(function(el,i){el.setAttribute('aria-hidden',i===cur?'false':'true');});
+  }
+  function show(n,push){
+    n=clamp(n);if(n===cur)return;finish();
+    var prev=cur>=0?slides[cur]:null,next=slides[n],dir=n>cur?1:-1;
+    cur=n;setChrome();
+    if(push!==false){history.replaceState(null,'','#'+(cur+1));}
+    slides.forEach(function(el){if(el!==prev&&el!==next){el.classList.remove('on','pop','under','flip-in','flip-out');}});
+    next.classList.add('on');scaleShots(next);loadShots(next);
+    if(!prev||reduce){if(prev)prev.classList.remove('on','pop');next.classList.add('pop');return;}
+    next.classList.remove('pop');
+    if(dir>0){
+      next.classList.add('under');prev.classList.add('flip-out');
+      pending=function(){prev.classList.remove('on','flip-out','pop');next.classList.remove('under');next.classList.add('pop');};
+    }else{
+      next.classList.add('flip-in');prev.classList.add('under');
+      pending=function(){prev.classList.remove('on','under','pop');next.classList.remove('flip-in');next.classList.add('pop');};
+    }
+    timer=setTimeout(finish,FLIP_MS);
+  }
+  function fromHash(){var n=parseInt(location.hash.slice(1),10);show(isNaN(n)?0:n-1,false);}
+  function fullscreen(){if(document.fullscreenElement){document.exitFullscreen();}else if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen();}}
+
+  document.addEventListener('keydown',function(e){
+    if(e.ctrlKey||e.metaKey||e.altKey)return;var k=e.key;
+    if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();show(cur+1);}
+    else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();show(cur-1);}
+    else if(k==='Home'){show(0);}
+    else if(k==='End'){show(slides.length-1);}
+    else if(k==='n'||k==='N'){document.body.classList.toggle('show-notes');}
+    else if(k==='f'||k==='F'){fullscreen();}
+  });
+  document.getElementById('viewport').addEventListener('click',function(e){
+    if(notes.contains(e.target))return;
+    var x=e.clientX/window.innerWidth;show(x<0.3?cur-1:cur+1);
+  });
+  window.addEventListener('beforeprint',function(){slides.forEach(function(s){loadShots(s);});});
+  window.addEventListener('resize',fit);
+  window.addEventListener('hashchange',fromHash);
+  fit();fromHash();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>媒體識讀研習：看見資訊背後的東西</title>
+<style>
+:root{
+  --bg:#0f172a; --panel:#1e293b; --ink:#f1f5f9; --muted:#94a3b8;
+  --accent:#38bdf8; --warn:#fbbf24; --bad:#f87171; --good:#4ade80;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;color:var(--ink);overflow:hidden;
+  font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC","Heiti TC",system-ui,sans-serif}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1280px;height:720px;flex:none;background:var(--bg);overflow:hidden;transform-origin:center center}
+.slide{position:absolute;inset:0;padding:56px 72px;display:none;flex-direction:column}
+.slide.active{display:flex}
+h1{font-size:64px;line-height:1.2;font-weight:800}
+h2{font-size:42px;line-height:1.25;font-weight:800;margin-bottom:28px}
+h2 small{display:block;font-size:20px;color:var(--accent);font-weight:600;margin-bottom:6px;letter-spacing:.08em}
+p,li{font-size:26px;line-height:1.6}
+ul{padding-left:1.2em}
+li{margin:6px 0}
+.sub{color:var(--muted);font-size:24px;margin-top:14px}
+.hl{color:var(--accent)} .warn{color:var(--warn)} .bad{color:var(--bad)} .good{color:var(--good)}
+.grid{display:grid;gap:20px;flex:1;align-content:start}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--panel);border-radius:16px;padding:22px 24px;border-top:6px solid var(--accent)}
+.card h3{font-size:28px;margin-bottom:8px}
+.card p,.card li{font-size:22px;line-height:1.5}
+.card.w{border-top-color:var(--warn)}.card.b{border-top-color:var(--bad)}.card.g{border-top-color:var(--good)}
+.big{font-size:34px;font-weight:700;line-height:1.5}
+.cover{justify-content:center}
+.cover h1 span{color:var(--accent)}
+.pill{display:inline-block;background:var(--panel);border-radius:999px;padding:6px 18px;font-size:20px;color:var(--muted);margin-right:10px}
+.num{display:inline-flex;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#0f172a;
+  font-weight:800;align-items:center;justify-content:center;margin-right:12px;font-size:24px;flex:none}
+.row{display:flex;align-items:center}
+.callout{margin-top:auto;background:#0b2a3d;border-left:6px solid var(--accent);padding:16px 22px;border-radius:8px;font-size:24px}
+.pg{position:absolute;right:28px;bottom:16px;font-size:18px;color:var(--muted)}
+#bar{position:absolute;left:0;top:0;height:6px;background:var(--accent);width:0;transition:width .2s}
+aside.notes{display:none}
+#notes{position:absolute;left:0;right:0;bottom:0;max-height:34%;overflow:auto;background:rgba(0,0,0,.92);
+  color:#e2e8f0;padding:14px 28px;font-size:20px;line-height:1.6;display:none;border-top:2px solid var(--accent)}
+body.show-notes #notes{display:block}
+#help{position:fixed;left:12px;bottom:8px;font-size:12px;color:#64748b;z-index:5}
+@media print{
+  @page{size:1280px 720px;margin:0}
+  html,body{overflow:visible;height:auto;background:#fff}
+  #viewport{position:static;display:block}
+  #stage{transform:none!important;width:auto;height:auto;overflow:visible}
+  .slide{position:relative;display:flex!important;width:1280px;height:720px;page-break-after:always;break-after:page}
+  #bar,#notes,#help{display:none!important}
+}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+<div id="bar"></div>
+
+<!-- 1 封面 -->
+<section class="slide cover" data-title="封面">
+  <p class="sub" style="margin:0 0 18px">研習教學簡報</p>
+  <h1>媒體識讀：<br><span>看見資訊背後的東西</span></h1>
+  <p class="sub" style="margin-top:36px">不是教你懷疑一切，而是教你有方法地判斷</p>
+  <div style="margin-top:28px"><span class="pill">約 90～120 分鐘</span><span class="pill">適用：教師／一般成人</span></div>
+  <aside class="notes">開場：先問「上週你有沒有轉傳過一則訊息，事後才發現不太對？」讓大家舉手。強調今天不是要大家變得多疑，而是學會一套可以重複使用的查證流程。</aside>
+</section>
+
+<!-- 2 目標 -->
+<section class="slide" data-title="今天的目標">
+  <h2><small>OVERVIEW</small>今天的目標</h2>
+  <div class="grid g3">
+    <div class="card"><h3>認得</h3><p>分辨錯誤資訊、假訊息與惡意揭露的差別，並說得出各自的動機。</p></div>
+    <div class="card g"><h3>會查</h3><p>用 SIFT 與橫向閱讀，在 5 分鐘內完成一次基本查證。</p></div>
+    <div class="card w"><h3>能教</h3><p>帶走課堂活動與行動清單，回去就能教學生或同事。</p></div>
+  </div>
+  <div class="callout">流程：觀念 → 方法 → 實作演練 → 工具 → 行動</div>
+  <aside class="notes">預告今天的節奏：前半是觀念與方法，後半以分組演練為主。提醒學員準備手機，演練時會用到。</aside>
+</section>
+
+<!-- 3 為什麼 -->
+<section class="slide" data-title="為什麼要學">
+  <h2><small>WHY</small>為什麼現在特別需要？</h2>
+  <ul>
+    <li>資訊來源從「少數媒體」變成「人人都能發布」</li>
+    <li>平台依<span class="hl">互動與停留</span>推送內容，不是依正確性</li>
+    <li>圖片、影片與語音都可以被剪接，甚至由 AI 生成</li>
+    <li>我們常在<span class="warn">情緒被觸動時</span>最快按下轉傳</li>
+  </ul>
+  <div class="callout">資訊多不是問題，<b>判斷成本變高</b>才是問題。</div>
+  <aside class="notes">重點是「判斷成本」。不要在這裡丟未經查證的統計數字；如果要引用數據，請講者自行準備並標明出處與日期。</aside>
+</section>
+
+<!-- 4 資訊失序 -->
+<section class="slide" data-title="資訊失序三類型">
+  <h2><small>INFORMATION DISORDER</small>三種「不對勁」的資訊</h2>
+  <div class="grid g3">
+    <div class="card w"><h3>錯誤資訊<br><small class="sub" style="font-size:18px;margin:0">Misinformation</small></h3>
+      <p>內容有誤，但散布者<b>不是故意</b>。例：好心轉傳過期的消息。</p></div>
+    <div class="card b"><h3>假訊息<br><small class="sub" style="font-size:18px;margin:0">Disinformation</small></h3>
+      <p>內容有誤，且<b>刻意</b>製造或散布以誤導。例：偽造的公告。</p></div>
+    <div class="card"><h3>惡意揭露<br><small class="sub" style="font-size:18px;margin:0">Malinformation</small></h3>
+      <p>內容可能是真的，但<b>為了傷害他人</b>而公開。例：洩漏私人資料。</p></div>
+  </div>
+  <div class="callout">判斷關鍵：內容真假 ＋ 散布者有沒有意圖</div>
+  <aside class="notes">此分類出自 Claire Wardle 與 Hossein Derakhshan 的資訊失序（information disorder）框架。帶學員各舉一個生活例子，並一起判斷是哪一類。</aside>
+</section>
+
+<!-- 5 五個核心提問 -->
+<section class="slide" data-title="五個核心提問">
+  <h2><small>FIVE KEY QUESTIONS</small>看任何訊息，先問這五題</h2>
+  <div class="grid" style="gap:12px">
+    <div class="row"><span class="num">1</span><p><b>誰</b>創作了這則訊息？</p></div>
+    <div class="row"><span class="num">2</span><p>用了哪些<b>手法</b>吸引我的注意？</p></div>
+    <div class="row"><span class="num">3</span><p>不同的人會怎麼<b>解讀</b>它？</p></div>
+    <div class="row"><span class="num">4</span><p>哪些<b>價值觀與觀點</b>被呈現？哪些被省略？</p></div>
+    <div class="row"><span class="num">5</span><p>為什麼要<b>發送</b>這則訊息？</p></div>
+  </div>
+  <aside class="notes">這是媒體識讀教育中常見的五個核心提問（Center for Media Literacy 提出的框架，各家譯法略有不同）。讓學員用其中一題分析手邊一則新聞標題。</aside>
+</section>
+
+<!-- 6 SIFT -->
+<section class="slide" data-title="SIFT 四步驟">
+  <h2><small>SIFT</small>遇到可疑訊息：四個動作</h2>
+  <div class="grid g4">
+    <div class="card"><h3>S 停</h3><p>Stop。先別轉、別留言，注意自己的情緒反應。</p></div>
+    <div class="card g"><h3>I 查來源</h3><p>Investigate the source。這個發布者是誰？專業與立場為何？</p></div>
+    <div class="card w"><h3>F 找更好的報導</h3><p>Find better coverage。看其他可信來源怎麼說。</p></div>
+    <div class="card b"><h3>T 追原始</h3><p>Trace claims, quotes, media to the original。回到原始脈絡。</p></div>
+  </div>
+  <div class="callout">SIFT 由 Mike Caulfield 提出，目標是「快速、可重複」，不是徹底調查。</div>
+  <aside class="notes">強調順序：先停，再查。多數人跳過第一步。可以用 30 秒計時，請學員只做 S 與 I，感受「短時間查來源」的效果。</aside>
+</section>
+
+<!-- 7 橫向閱讀 -->
+<section class="slide" data-title="橫向閱讀">
+  <h2><small>LATERAL READING</small>離開頁面，才看得清楚頁面</h2>
+  <div class="grid g2">
+    <div class="card b"><h3>縱向閱讀（常見做法）</h3>
+      <ul><li>一直讀這個網站自己的「關於我們」</li><li>用版面是否專業來判斷</li><li>被網站自己說的話說服</li></ul></div>
+    <div class="card g"><h3>橫向閱讀（建議做法）</h3>
+      <ul><li>開新分頁，搜尋這個來源的名稱</li><li>看第三方如何評價它</li><li>再回來決定要不要相信</li></ul></div>
+  </div>
+  <div class="callout">問的不是「它說自己是誰」，而是「別人怎麼說它」。</div>
+  <aside class="notes">橫向閱讀（lateral reading）源自對專業事實查核員行為的研究。示範：現場搜尋一個陌生網站名稱，看搜尋結果前幾筆第三方資料。</aside>
+</section>
+
+<!-- 8 操弄手法 -->
+<section class="slide" data-title="常見操弄手法">
+  <h2><small>COMMON TACTICS</small>常見的誤導手法</h2>
+  <div class="grid g2" style="gap:14px">
+    <div class="card w"><h3>情緒標題</h3><p>用憤怒、恐懼、驚奇逼你先轉再想。</p></div>
+    <div class="card w"><h3>斷章取義</h3><p>截取一句話或一段畫面，改變原意。</p></div>
+    <div class="card w"><h3>舊圖新用</h3><p>真實的舊照片，被配上新事件的說明。</p></div>
+    <div class="card w"><h3>偽造權威</h3><p>「專家說」「某醫師表示」，卻沒有名字與出處。</p></div>
+    <div class="card w"><h3>以偏概全</h3><p>用單一個案暗示整體趨勢。</p></div>
+    <div class="card w"><h3>假兩難</h3><p>把複雜問題簡化成「不是 A 就是 B」。</p></div>
+  </div>
+  <aside class="notes">每個手法請學員各想一個自己看過的例子。提醒：看到這些特徵不代表一定是假的，而是「需要查證的訊號」。</aside>
+</section>
+
+<!-- 9 圖像影片 -->
+<section class="slide" data-title="圖像與影片查證">
+  <h2><small>IMAGES &amp; VIDEO</small>圖與影片，也要查</h2>
+  <ul>
+    <li>用<span class="hl">反向圖片搜尋</span>找最早出現的版本與日期</li>
+    <li>影片可截取關鍵畫面，再做反向搜尋</li>
+    <li>看細節：招牌文字、天氣、服裝、車牌格式，是否與說法一致</li>
+    <li>問：原始拍攝者是誰？是哪個時間、哪個地點？</li>
+  </ul>
+  <div class="callout">「有圖有真相」已經不成立：<b>圖是證據的起點，不是終點</b>。</div>
+  <aside class="notes">現場示範一次反向圖片搜尋。提醒學員：搜不到不代表是假的，只代表需要更多線索。</aside>
+</section>
+
+<!-- 10 AI -->
+<section class="slide" data-title="AI 生成內容">
+  <h2><small>AI-GENERATED CONTENT</small>AI 生成內容：不能只靠「看起來怪不怪」</h2>
+  <div class="grid g2">
+    <div class="card b"><h3>不可靠的判斷法</h3>
+      <ul><li>「手指數量不對」之類的瑕疵會隨技術進步消失</li><li>憑直覺覺得「很真」</li></ul></div>
+    <div class="card g"><h3>較可靠的做法</h3>
+      <ul><li>追來源與<b>原始發布者</b></li><li>看有沒有可信媒體或當事人證實</li><li>留意是否標示為 AI 生成</li></ul></div>
+  </div>
+  <div class="callout">重點從「像不像」轉成「<b>誰說的、能不能被證實</b>」。</div>
+  <aside class="notes">不要教學員背誦「辨識破綻清單」，那些很快會過時。回到來源與證實，是不受技術變化影響的方法。</aside>
+</section>
+
+<!-- 11 演算法 -->
+<section class="slide" data-title="演算法與同溫層">
+  <h2><small>ALGORITHMS</small>你看到的，是被挑過的</h2>
+  <ul>
+    <li>平台會依你過去的互動，推送類似內容</li>
+    <li>相似觀點被反覆強化，容易形成<span class="warn">同溫層</span></li>
+    <li>情緒強烈的內容，常常更容易被互動與分享</li>
+  </ul>
+  <div class="grid g3" style="margin-top:20px">
+    <div class="card"><h3>主動搜尋</h3><p>不只看推薦，自己搜關鍵字。</p></div>
+    <div class="card g"><h3>多元來源</h3><p>刻意追蹤立場不同的可信媒體。</p></div>
+    <div class="card w"><h3>留意感受</h3><p>覺得「正中下懷」時，多查一次。</p></div>
+  </div>
+  <aside class="notes">請學員打開手機首頁，看推薦內容前五則的主題與立場，簡單討論「為什麼我會看到這些」。</aside>
+</section>
+
+<!-- 12 活動 -->
+<section class="slide" data-title="課堂活動">
+  <h2><small>ACTIVITY · 25 MIN</small>分組演練：一則訊息，五分鐘查證</h2>
+  <div class="grid" style="gap:12px">
+    <div class="row"><span class="num">1</span><p>每組領一則訊息（講者事先準備，含真有假）</p></div>
+    <div class="row"><span class="num">2</span><p>依 SIFT 完成查證，記下「用了哪些步驟」</p></div>
+    <div class="row"><span class="num">3</span><p>判斷：屬於三種資訊失序中的哪一類，或是正確資訊</p></div>
+    <div class="row"><span class="num">4</span><p>每組 2 分鐘報告：結論＋最關鍵的一個證據</p></div>
+  </div>
+  <div class="callout">評分重點是<b>過程</b>，不是答對。</div>
+  <aside class="notes">教材請講者自行準備，務必先自己查證過每一則，並保留查證紀錄。避免使用仍在爭議中的時事題目，以免討論失焦。</aside>
+</section>
+
+<!-- 13 工具 -->
+<section class="slide" data-title="查證工具">
+  <h2><small>TOOLS</small>可以直接用的查證資源</h2>
+  <div class="grid g2">
+    <div class="card"><h3>事實查核組織</h3>
+      <ul><li>台灣事實查核中心</li><li>MyGoPen</li><li>Cofacts 真的假的</li></ul></div>
+    <div class="card g"><h3>通用技巧</h3>
+      <ul><li>反向圖片搜尋</li><li>搜尋「訊息關鍵句 ＋ 查證」</li><li>查官方機關網站公告</li></ul></div>
+  </div>
+  <div class="callout">請在課前自行確認各資源目前的網址與服務狀態，再提供給學員。</div>
+  <aside class="notes">本頁只列名稱，不放網址，避免連結過期或被冒用。課前請講者自行搜尋確認，並放入講義。</aside>
+</section>
+
+<!-- 14 行動清單 -->
+<section class="slide" data-title="行動清單">
+  <h2><small>TAKE HOME</small>帶回去的行動清單</h2>
+  <ul>
+    <li>轉傳之前，<b>先停 10 秒</b></li>
+    <li>看到驚人訊息，至少做一次<b>橫向閱讀</b></li>
+    <li>圖片或影片，先<b>反向搜尋</b></li>
+    <li>發現轉錯了，<b>主動更正</b>，不要覺得丟臉</li>
+    <li>把「你怎麼知道的？」變成平常的提問習慣</li>
+  </ul>
+  <aside class="notes">請每位學員在紙上寫下一個「我回去會做的事」，並與旁邊的人分享。</aside>
+</section>
+
+<!-- 15 結語 -->
+<section class="slide cover" data-title="結語">
+  <h1>媒體識讀不是<br><span>多疑</span>，是<span>有方法</span></h1>
+  <p class="sub" style="margin-top:32px">停一下、查來源、找佐證、追原始</p>
+  <p class="sub">謝謝大家</p>
+  <aside class="notes">收尾：回到開場的問題。邀請學員分享今天最有用的一個方法，並預告後續資源。</aside>
+</section>
+
+<div id="notes"></div>
+<div class="pg" id="pg"></div>
+</div></div>
+<div id="help">← → 翻頁　N 講者備註　F 全螢幕　Home/End</div>
+
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  var slides=[].slice.call(document.querySelectorAll('.slide'));
+  var bar=document.getElementById('bar'), pg=document.getElementById('pg'), notes=document.getElementById('notes');
+  var cur=0;
+
+  function fit(){
+    var s=Math.min(window.innerWidth/1280, window.innerHeight/720);
+    stage.style.transform='scale('+s+')';
+  }
+  function clamp(n){return Math.max(0,Math.min(slides.length-1,n));}
+  function show(n,push){
+    cur=clamp(n);
+    slides.forEach(function(el,i){el.classList.toggle('active',i===cur);});
+    bar.style.width=((cur+1)/slides.length*100)+'%';
+    pg.textContent=(cur+1)+' / '+slides.length;
+    var a=slides[cur].querySelector('aside.notes');
+    notes.textContent=a?a.textContent:'';
+    document.title=slides[cur].getAttribute('data-title')+'｜媒體識讀研習';
+    if(push!==false){history.replaceState(null,'','#'+(cur+1));}
+  }
+  function fromHash(){
+    var n=parseInt(location.hash.slice(1),10);
+    show(isNaN(n)?0:n-1,false);
+  }
+  function fullscreen(){
+    if(document.fullscreenElement){document.exitFullscreen();}
+    else if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen();}
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.ctrlKey||e.metaKey||e.altKey)return;
+    var k=e.key;
+    if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();show(cur+1);}
+    else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();show(cur-1);}
+    else if(k==='Home'){show(0);}
+    else if(k==='End'){show(slides.length-1);}
+    else if(k==='n'||k==='N'){document.body.classList.toggle('show-notes');}
+    else if(k==='f'||k==='F'){fullscreen();}
+  });
+  document.getElementById('viewport').addEventListener('click',function(e){
+    if(notes.contains(e.target))return;
+    var x=e.clientX/window.innerWidth;
+    show(x<0.3?cur-1:cur+1);
+  });
+  window.addEventListener('resize',fit);
+  window.addEventListener('hashchange',fromHash);
+  fit(); fromHash();
+})();
+</script>
+</body>
+</html>
