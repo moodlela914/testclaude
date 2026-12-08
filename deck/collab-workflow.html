@@ -51,6 +51,9 @@ html,body{height:100%;background:#262626;color:var(--ink);overflow:hidden;
 .c .big{font-size:56px;font-weight:900;line-height:1}
 .c .tag{display:inline-block;font-size:16px;font-weight:900;letter-spacing:.1em;border:3px solid currentColor;padding:0 8px;margin-bottom:6px}
 .lead{font-size:24px;line-height:1.55;font-weight:700}
+.bigtext .c{padding:18px 24px}
+.bigtext .c h3{font-size:36px;margin-bottom:14px}
+.bigtext .c li{font-size:29px;line-height:1.5;margin:8px 0}
 .mono{font-family:Consolas,"Courier New",monospace;font-size:19px;line-height:1.55;white-space:pre}
 .row2{display:grid;gap:18px;grid-template-columns:1fr 1fr;align-items:start}
 .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:18px;font-weight:700;align-items:center}
@@ -483,14 +486,14 @@ deck/
 </section>
 
 <!-- 21 各自抓什麼 -->
-<section class="slide rr" data-w="238" data-h="124" data-bc="b" data-cells="r:WHO FOUND WHAT,y">
+<section class="slide rr bigtext" data-w="238" data-h="124" data-bc="b" data-cells="r:WHO FOUND WHAT,y">
   <header><small>WHO FOUND WHAT</small><h2>各自抓得到的，不一樣</h2></header>
   <div class="body">
     <div class="mg" style="grid-template-columns:1fr 1fr;flex:1">
       <div class="c r"><h3>Codex 抓到</h3><ul><li>題幹歧義（Q1、Q2）</li><li>定義缺「傷害意圖」</li><li>「可能是真的」的措辭</li><li>活動缺「無法判斷」選項</li><li>螢幕閱讀器會念出圖示文字</li></ul></div>
       <div class="c b"><h3>Claude 實測抓到</h3><ul><li>元素重疊與溢出（量測）</li><li>頁碼間距不足</li><li>連結是否真能開（憑證過期）</li><li>圖示引用是否存在</li><li>翻頁狀態是否同時只顯示一頁</li></ul></div>
     </div>
-    <p style="font-size:20px"><b>語意與定義</b>適合跨模型審；<b>版面與實測</b>要在瀏覽器裡量。兩邊互補。</p>
+    <p style="font-size:26px;line-height:1.5"><b>語意與定義</b>適合跨模型審；<b>版面與實測</b>要在瀏覽器裡量。兩邊互補。</p>
   </div>
 </section>
 
