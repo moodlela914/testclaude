@@ -125,6 +125,7 @@ body.show-notes #notes{display:block}
   .slide{position:relative;display:flex!important;width:1280px;height:720px;page-break-after:always;break-after:page;
     animation:none!important;transform:none!important;box-shadow:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   #brand{position:fixed}
+  .slide a[href]::after{content:" ‹" attr(href) "›";font-size:12px;font-weight:700;color:#111;word-break:break-all}
   #bar,#notes,#help,#pg{display:none!important}
   .slide .card,.slide .opt,.slide .row,.slide li{animation:none!important}
 }
@@ -180,13 +181,13 @@ body.show-notes #notes{display:block}
   <h2><small>INFORMATION DISORDER</small><br>三種「不對勁」的資訊</h2>
   <div class="grid g3">
     <div class="card w"><h3>錯誤資訊<br><span class="url">Misinformation</span></h3>
-      <p>內容有誤，但散布者<b>不是故意</b>。例：好心轉傳過期的消息。</p></div>
+      <p>內容有誤，但散布者<b>不知情、也沒有傷害意圖</b>。例：好心轉傳過期的消息。</p></div>
     <div class="card b"><h3>假訊息<br><span class="url">Disinformation</span></h3>
-      <p>內容有誤，且<b>刻意</b>製造或散布以誤導。例：偽造的公告。</p></div>
+      <p>內容有誤，且<b>刻意</b>製造或散布，意圖造成傷害（含誤導大眾）。例：偽造的公告。</p></div>
     <div class="card"><h3>惡意揭露<br><span class="url">Malinformation</span></h3>
       <p>內容可能是真的，但<b>為了傷害他人</b>而公開。例：洩漏私人資料。</p></div>
   </div>
-  <div class="callout">判斷關鍵：內容真假 ＋ 散布者有沒有意圖</div>
+  <div class="callout">判斷關鍵：內容真假 ＋ 有沒有傷害意圖</div>
   <aside class="notes">此分類出自 Claire Wardle 與 Hossein Derakhshan 的資訊失序（information disorder）框架，出處見「參考資料」頁。帶學員各舉一個生活例子，並一起判斷是哪一類。注意：意圖常常查不出來，這點在小考與演練都會用到。</aside>
 </section>
 
@@ -287,9 +288,9 @@ body.show-notes #notes{display:block}
 
 <!-- 12-17 小考 -->
 <section class="slide quiz" data-title="小考 1" data-answer="0"
-  data-why="內容有誤（過期通知），但轉傳的人不知情、沒有惡意，所以是錯誤資訊（misinformation）。">
+  data-why="內容有誤（過期通知），轉傳者不知情且出於好意、沒有傷害意圖，所以是錯誤資訊（misinformation）。">
   <h2><small>QUIZ 1 / 6</small></h2>
-  <p class="qtext">阿姨看到一則「明天停水」的通知，不知道它是去年的舊消息，就轉到家族群組。這屬於？</p>
+  <p class="qtext">阿姨看到一則「明天停水」的通知，不知道那是去年的舊消息（實際上明天並不會停水），出於好意轉到家族群組。這屬於？</p>
   <div class="opts">
     <button class="opt"><span class="k">A</span>錯誤資訊（Misinformation）</button>
     <button class="opt"><span class="k">B</span>假訊息（Disinformation）</button>
@@ -297,13 +298,13 @@ body.show-notes #notes{display:block}
     <button class="opt"><span class="k">D</span>正確資訊，因為通知本來就是真的</button>
   </div>
   <div class="fb"></div>
-  <aside class="notes">答案 A。關鍵詞：「不知道」＝沒有意圖。D 的陷阱是「通知曾經是真的」，但它放在現在就是過期、錯誤的資訊。</aside>
+  <aside class="notes">答案 A。關鍵詞：「不知道」「出於好意」＝不知情且沒有傷害意圖。D 的陷阱是「通知曾經是真的」，但它放在現在就是過期、錯誤的資訊。</aside>
 </section>
 
 <section class="slide quiz" data-title="小考 2" data-answer="1"
-  data-why="內容是偽造的，而且是刻意製造來誤導，所以是假訊息（disinformation）。">
+  data-why="內容是偽造的，且是刻意製造並散布、意圖誤導並造成傷害（製造恐慌），所以是假訊息（disinformation）。">
   <h2><small>QUIZ 2 / 6</small></h2>
-  <p class="qtext">有人明知內容是假的，仍偽造一份「政府公告」並大量散布，想誤導民眾。這屬於？</p>
+  <p class="qtext">有人明知內容是假的，仍偽造一份「政府公告」並大量散布，想誤導民眾、製造恐慌。這屬於？</p>
   <div class="opts">
     <button class="opt"><span class="k">A</span>錯誤資訊（Misinformation）</button>
     <button class="opt"><span class="k">B</span>假訊息（Disinformation）</button>
@@ -311,7 +312,7 @@ body.show-notes #notes{display:block}
     <button class="opt"><span class="k">D</span>無法歸類，因為內容太誇張</button>
   </div>
   <div class="fb"></div>
-  <aside class="notes">答案 B。關鍵詞：「明知」「偽造」「想誤導」＝內容有誤且有意圖。</aside>
+  <aside class="notes">答案 B。關鍵詞：「明知」「偽造」「想誤導、製造恐慌」＝內容有誤且有傷害意圖。</aside>
 </section>
 
 <section class="slide quiz" data-title="小考 3" data-answer="2"
